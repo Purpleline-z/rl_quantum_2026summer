@@ -1,3 +1,25 @@
+# Status of this protocol on the relabeled data (updated after the runs)
+
+This section supersedes the data-intake and stage text below where they differ. Results: `paper/results_overview.md`.
+
+| Stage | What was done | Where |
+|---|---|---|
+| 0 Data freeze | `v1.8-relabeled` (80 changed outcomes, `paper/data_notes.md`); SHA-256 identity audit for seeds 42, 79, 123, 202, 303, 400-461 (all passed) | `results/relabeled_v18/data_freeze/` |
+| 1 Statistics | 521 judgments, 168 pair groups, 284 images; answers 1/2/tie/n-a = 113/135/107/166 | `paper/data_notes.md` |
+| 2 Convergence (before any comparison) | Training-loss rule, development seeds 42/79/123: lr 3e-3, 3000 full-batch steps for all strategies and budgets; re-checked for ImageNet features | `convergence_check.py`, `results/relabeled_v18_convergence`, `results/imagenet_convergence` |
+| 3 Endpoint check | anchors only / initial only / all pool / shuffled labels, per seed, both endpoints | `relabeled_main_study.py` (`RELABELED_CONDITIONS=1`) |
+| 4 Hyper-parameters | none tuned on held-out data; no validation set (88 reference / 56 test ideal images) | `results/relabeled_v18/schedule.json` |
+| 5 Strategy checks | 266 unit tests pass; Random replicate 1 vs 0; composition of selected judgments | `analysis/summary.md`, `selected_judgments_composition.csv` |
+| 6 Freeze | recipe committed before the main run; confirmation hypotheses committed before the confirmation seeds | `paper/relabeled_v18_confirmation_preregistration.md` |
+| 7 Main | judgment unit, sequential rounds of 10, budgets 10..60, split B, strategies Random(x2), Uncertainty, Core-set, Cluster-Margin, Fisher D-optimal; discovery seeds 202, 303, 400-429; confirmation seeds 430-461 | `results/relabeled_v18_main`, `..._confirm`, `..._pooled` |
+| 7b Secondary | single-shot acquisition (in progress when written; see overview), ImageNet-feature repeat (16 seeds) | `results/relabeled_v18_single`, `..._imagenet` |
+| 9 Baselines | frozen features (SimCLR, ImageNet ResNet-18/50, ViT-B/16, random ResNet, pixels, peak profile) x (1-NN, 5-NN, logistic regression, prototype) on 32 seeds; fine-tuning ResNet-18 (ImageNet / SimCLR / random init) on 14 seeds | `classification_baselines/results/relabeled_v18_*` |
+| 8 Analysis | paired by seed, Holm, bootstrap CIs, area under the budget curve | `analyze_relabeled.py` |
+
+Deviations from the text below: no validation images (Justin's pipeline as recorded has none; Kottke et al. 2017 argue a tuning hold-out is invalid unless its labels count in the budget); single-shot was run after the sequential main study; fine-tuning baselines on 14 of 32 seeds.
+
+---
+
 # 实验协议:重标数据上的主动学习策略比较
 
 状态:草案(第二版)。新数据尚未入库,未预注册,尚未运行任何东西。

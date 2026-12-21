@@ -96,7 +96,14 @@ def predict_logreg(ref_x: np.ndarray, ref_y: np.ndarray, x: np.ndarray, seed: in
     return LogisticRegression(C=c, max_iter=5000).fit(zr, ref_y).predict(zx)
 
 
-HEADS = {"1nn": lambda rx, ry, x: predict_knn(rx, ry, x, 1), "5nn": lambda rx, ry, x: predict_knn(rx, ry, x, 5), "logreg": predict_logreg}
+def predict_prototype(ref_x: np.ndarray, ref_y: np.ndarray, x: np.ndarray) -> np.ndarray:
+    """Nearest class prototype (Snell et al. 2017 with a fixed embedding): cosine to the L2-normalised mean of each class's reference features."""
+    classes = [c for c in CLASSES if (ref_y == c).any()]; protos = np.stack([ref_x[ref_y == c].mean(0) for c in classes])
+    protos /= np.linalg.norm(protos, axis=1, keepdims=True) + 1e-12
+    return np.array(classes)[np.argmax(x @ protos.T, axis=1)]
+
+
+HEADS = {"prototype": predict_prototype, "1nn": lambda rx, ry, x: predict_knn(rx, ry, x, 1), "5nn": lambda rx, ry, x: predict_knn(rx, ry, x, 5), "logreg": predict_logreg}
 
 
 # ----------------------------------------------------------------------------- metrics

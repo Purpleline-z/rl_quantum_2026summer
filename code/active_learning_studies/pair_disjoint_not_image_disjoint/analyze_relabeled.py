@@ -18,8 +18,9 @@ STRATS = ("uncertainty", "core_set", "cluster_margin_pairwise", "fisher_dopt"); 
 rng = np.random.default_rng(12345)
 
 rows = []
-for f in glob.glob(str(ROOT / "sequential" / "seed*_*.json")):
+for f in glob.glob(str(ROOT / os.environ.get("ANALYSIS_KIND", "sequential") / "seed*_*.json")):
     d = json.load(open(f))
+    if "checkpoints" not in d: continue
     for b, m in d["checkpoints"].items():
         for k in METRICS: rows.append({"seed": d["seed"], "strategy": d["strategy"], "budget": int(b), "metric": k, "value": m[k]})
 for f in glob.glob(str(ROOT / "single" / "seed*_initial_only.json")):
