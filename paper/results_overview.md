@@ -35,6 +35,8 @@ All numbers are from this repository's `code/active_learning_studies/` runs on `
 
 10. **Rounds of 5 judgments instead of 10 (12 seeds, exploratory; `results/relabeled_v18_batch5`).** Preference-AUC area vs Random: Fisher +0.4 (95% CI -0.4..+1.5), Cluster-Margin +0.65, Uncertainty -0.1, Core-set 0.0; none significant. With only 12 seeds the interval is about +-1 point, so this neither confirms nor contradicts the +1.2 seen with rounds of 10; the Fisher advantage is smaller here. Ideal-image accuracy: Uncertainty +0.95 points (Holm p 0.022) and Cluster-Margin +1.3 (p 0.055) over Random; this appears in no other run (64 seeds with rounds of 10 show 0.0 to +0.3) and should be treated as chance unless replicated.
 
+11. **Anchor-loss weight 4 for every fit (16 seeds, exploratory; `results/relabeled_v18_anchor4`).** Preference-AUC area vs Random: Cluster-Margin +1.3 (95% CI +0.7..+2.0, Holm p 0.004), Fisher +0.95 (p 0.31), Uncertainty +0.55 (p 0.31), Core-set +0.2; ideal-image accuracy: no strategy differs (all Holm p >= 0.25). So the direction (Cluster-Margin and Fisher a small plus on preference AUC, nothing on accuracy) holds with a different anchor weight, with the order of the two leaders changing between settings. The step count was not re-checked for this weight.
+
 ## What this means for the target statement
 "A strategy reaches Random's classification accuracy with far fewer labels" cannot be supported on ideal-image accuracy: the curve is flat from zero labels. On held-out preference AUC there is a small, fairly consistent advantage for Fisher D-optimal (and Cluster-Margin) that did not reach the pre-registered threshold on the fresh seeds.
 
