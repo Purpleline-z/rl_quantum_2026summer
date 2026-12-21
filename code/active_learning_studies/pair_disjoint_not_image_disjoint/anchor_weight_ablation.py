@@ -11,7 +11,7 @@ import relabeled_main_study as rms   # sets data/split switches and the patched 
 import judgment_unit_study as jus
 import frozen_encoder_reward_head as frozen
 
-WEIGHTS = (0.25, 1.0, 4.0, 16.0)
+WEIGHTS = tuple(float(x) for x in os.environ.get("ABL_WEIGHTS", "0.25,1,4,16").split(","))  # 0 = pairs only (no reference-anchor loss)
 
 def main():
     torch.set_num_threads(1); out = jus.OUT / "cells"; out.mkdir(parents=True, exist_ok=True)
@@ -23,6 +23,7 @@ def main():
             for w in WEIGHTS:
                 runs = {"anchors_only": jus.rows_of(ctx.exp, []), "initial_only": jus.rows_of(ctx.exp, ctx.initial), "full_pool": jus.rows_of(ctx.exp, all_j)}
                 for name, rows in runs.items():
+                    if w == 0 and name == "anchors_only": continue  # nothing but the bad-image term would train
                     f = out / f"seed{seed}_{name}_w{w}.json"
                     if f.exists(): continue
                     model = frozen.train_model(ctx.exp, ctx.features, [], lr, steps, rows=rows, anchor_weight=w)
