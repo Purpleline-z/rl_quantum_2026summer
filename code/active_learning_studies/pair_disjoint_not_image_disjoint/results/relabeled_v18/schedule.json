@@ -1,0 +1,2 @@
+{"learning_rate": 0.003, "steps": 3000,
+ "selection": "Convergence rule (results/relabeled_v18_convergence, development seeds 42/79/123): smallest tested step count at which the relative change of the training loss over the last 10% of steps is below ~2% for 10..110 groups at lr 3e-3 (observed 0.7%, -0.3%, 1.8%, 0.6% at 3000 steps). Chosen from training-loss behaviour; no strategy results were used. Held-out preference log-loss worsens with more steps (over-confidence), so accuracy/AUC are primary, log-loss secondary."}

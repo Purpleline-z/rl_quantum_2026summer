@@ -154,7 +154,7 @@ class BTModel(nn.Module):
 class Config:
     initial_pairs: int = 10; candidate_pairs: int = 100; budget: int = 50; batch_size: int = 5
     epochs: int = 10; train_batch_size: int = 16; lr: float = 1e-4; weight_decay: float = 1e-4
-    test_fraction: float = .2; clusters: int = 20; seed: int = 42; device: str = "auto"
+    test_fraction: float = field(default_factory=lambda: float(os.environ.get("RHEED_IDEAL_TEST_FRACTION", .2))); clusters: int = 20; seed: int = 42; device: str = "auto"
     strategies: str = "random,uncertainty,cluster_quota_uncertainty"; include_twinned: bool = False
     utility_per_pair: bool = True; utility_min_history: int = 10; force: bool = False
     dropout_p: float = .2; mc_samples: int = 20
@@ -168,7 +168,7 @@ class Config:
     data_root: str | None = None
     # Default stays "v1.8"; set RHEED_DATASET_VERSION=v1.8-relabeled to run any study on the relabeled data.
     dataset_version: str = field(default_factory=lambda: os.environ.get("RHEED_DATASET_VERSION", "v1.8"))
-    utility_validation_fraction: float = .2
+    utility_validation_fraction: float = field(default_factory=lambda: float(os.environ.get("RHEED_IDEAL_UTILITY_FRACTION", .2)))  # 0 = no utility-validation images
     bad_anchor_weight: float = .10
     encoder_initialization: str = "simclr"
     # The historical pair-disjoint studies remove outer-test identities from
@@ -297,12 +297,12 @@ class Experiment:
             if len(files) < 2: print(f"WARNING: {name} has fewer than 2 ideal images; excluded."); continue
             rng.shuffle(files)
             ntest = max(1, int(round(len(files) * self.cfg.test_fraction)))
-            nutility = max(1, int(round(len(files) * self.cfg.utility_validation_fraction)))
+            nutility = 0 if self.cfg.utility_validation_fraction <= 0 else max(1, int(round(len(files) * self.cfg.utility_validation_fraction)))
             # The utility split trains/tunes acquisition only. Keep one or more
             # disjoint references even for small classes.
             ntest = min(ntest, len(files) - 2)
             nutility = min(nutility, len(files) - ntest - 1)
-            if ntest < 1 or nutility < 1: print(f"WARNING: {name} lacks images for outer-test, utility-validation, and references; excluded."); continue
+            if ntest < 1 or (nutility < 1 and self.cfg.utility_validation_fraction > 0): print(f"WARNING: {name} lacks images for outer-test, utility-validation, and references; excluded."); continue
             self.test_images[name] = files[:ntest]
             self.utility_images[name] = files[ntest:ntest + nutility]
             self.references[name] = files[ntest + nutility:]
