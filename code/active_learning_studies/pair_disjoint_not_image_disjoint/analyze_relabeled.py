@@ -69,6 +69,10 @@ for metric in ("ideal_accuracy", "test_decisive_auc"):
                         if i == 0: return float(b)
                         b0, v0 = BUDGETS[i - 1], curve_mean[i - 1]; return b0 + (target - v0) / (curve_mean[i] - v0 + 1e-12) * (b - b0)
                 return float("nan")
+            # guard: 'labels saved' only means something if Random's own curve rises over this range (seed-bootstrap 95% lower bound of the rise > 0)
+            rise = (rmean[target_b] - rmean[10]).to_numpy(); rise_lo = np.percentile(rise[rng.integers(0, len(rise), (2000, len(rise)))].mean(1), 2.5)
+            if rise_lo <= 0:
+                saved[target_b] = (float("nan"), float("nan"), float("nan"), 1.0); continue
             vals = []
             for _ in range(2000):
                 ix = rng.integers(0, len(W), len(W)); cs = np.array([W[(s, b)].to_numpy()[ix].mean() for b in BUDGETS]); cr = np.array([rmean[b].to_numpy()[ix].mean() for b in BUDGETS])
@@ -88,7 +92,7 @@ for metric in ("ideal_accuracy", "test_decisive_auc"):
         W = wide(metric); cols = [(s, b) for b in BUDGETS] if s != "random" else [(x, b) for b in BUDGETS for x in [None]]
     tab = df[(df.metric == metric) & (df.budget.isin((0,) + BUDGETS))].copy(); tab["family"] = tab.strategy.where(~tab.strategy.str.startswith("random"), "random")
     g = tab.groupby(["family", "budget", "seed"]).value.mean().reset_index().groupby(["family", "budget"]).value.apply(lambda x: f"{x.mean():.3f}±{ci(x)[1]:.3f}").unstack()
-    out.append(g.to_markdown() if hasattr(g, "to_markdown") else g.to_string())
+    out.append(g.to_string())
     out.append(f"\nPaired difference to Random (percentage points; + = better), 95% bootstrap CI, Holm-adjusted p\n")
     d = r[r.strategy.isin(STRATS)].copy(); d["text"] = d.apply(lambda x: f"{100*x.diff_vs_random:+.1f} [{100*x.diff_lo:+.1f},{100*x.diff_hi:+.1f}] p={x.p_holm:.2f}", axis=1)
     out.append(d.pivot(index="strategy", columns="budget", values="text").to_string())
