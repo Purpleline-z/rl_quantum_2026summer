@@ -58,7 +58,7 @@ class FrozenFeatures:
 
 def fit_head(head: nn.Module, xa: torch.Tensor, xb: torch.Tensor, type_index: torch.Tensor, weight: torch.Tensor,
              winner: np.ndarray, reference_features: dict[str, torch.Tensor] | None, bad_features: torch.Tensor | None,
-             lr: float, steps: int, weight_decay: float = 1e-4, anchor_weight: float = .25, bad_weight: float = .10) -> nn.Module:
+             lr: float, steps: int, weight_decay: float = 1e-4, anchor_weight: float = .25, bad_weight: float = .10, on_step=None) -> nn.Module:
     """Full-batch training on pre-computed features; invariant to the order of the rows."""
     head.eval()  # no dropout while training
     optimizer = torch.optim.AdamW(head.parameters(), lr=lr, weight_decay=weight_decay)
@@ -77,11 +77,12 @@ def fit_head(head: nn.Module, xa: torch.Tensor, xb: torch.Tensor, type_index: to
             loss = loss + anchor_weight * torch.stack(values).mean()
         if bad_features is not None and len(bad_features): loss = loss + bad_weight * F.relu(head(bad_features) + 1.0).mean()
         optimizer.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(head.parameters(), 1.0); optimizer.step()
+        if on_step is not None: on_step(_, float(loss), head)  # optional diagnostic hook (convergence study); no effect when None
     return head.eval()
 
 
 def train_model(exp: Experiment, features: FrozenFeatures, pair_ids: list[str], lr: float, steps: int,
-                head_seed: int | None = None, anchor_weight: float = .25, rows=None) -> BTModel:
+                head_seed: int | None = None, anchor_weight: float = .25, rows=None, on_step=None) -> BTModel:
     """Return a BTModel whose reward head was trained on ``pair_ids`` (order of ``pair_ids`` is irrelevant).
 
     ``head_seed`` re-initialises the head (default: the experiment seed's initialisation); ``anchor_weight`` scales the reference-ranking loss.
@@ -99,7 +100,7 @@ def train_model(exp: Experiment, features: FrozenFeatures, pair_ids: list[str], 
     else:
         xa, xb, typ = features.get(rows.resolved_img1), features.get(rows.resolved_img2), torch.as_tensor(rows.type_idx.to_numpy())
         weight, winner = torch.as_tensor(rows.confidence_weight.to_numpy(), dtype=torch.float32), rows.Winner.to_numpy()
-    fit_head(model.reward_head, xa, xb, typ, weight, winner, refs, bad, lr, steps, exp.cfg.weight_decay, anchor_weight=anchor_weight, bad_weight=exp.cfg.bad_anchor_weight)
+    fit_head(model.reward_head, xa, xb, typ, weight, winner, refs, bad, lr, steps, exp.cfg.weight_decay, anchor_weight=anchor_weight, bad_weight=exp.cfg.bad_anchor_weight, on_step=on_step)
     return model.eval()
 
 
