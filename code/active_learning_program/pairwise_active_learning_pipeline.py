@@ -14,10 +14,11 @@ import copy
 import csv
 import hashlib
 import json
+import os
 import random
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -165,7 +166,8 @@ class Config:
     mixture_weight: float = .5
     manifest_dir: str | None = None
     data_root: str | None = None
-    dataset_version: str = "v1.8"
+    # Default stays "v1.8"; set RHEED_DATASET_VERSION=v1.8-relabeled to run any study on the relabeled data.
+    dataset_version: str = field(default_factory=lambda: os.environ.get("RHEED_DATASET_VERSION", "v1.8"))
     utility_validation_fraction: float = .2
     bad_anchor_weight: float = .10
     encoder_initialization: str = "simclr"

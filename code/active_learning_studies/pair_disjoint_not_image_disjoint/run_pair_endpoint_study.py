@@ -23,7 +23,7 @@ import run_frozen_encoder_task3 as harness
 from new_pair_strategies import ENSEMBLE_SIZE, ENSEMBLE_STRATEGIES, NEW_STRATEGIES
 
 HERE = Path(__file__).resolve().parent; DATA = HERE.parents[2] / "data"
-OUT = HERE / "results" / "pair_endpoint_study"; CACHE = harness.OUT / "simclr_feature_cache.pt"
+OUT = HERE / "results" / os.environ.get("PAIR_STUDY_RESULTS", "pair_endpoint_study"); CACHE = harness.OUT / "simclr_feature_cache.pt"
 BUDGETS = (10, 20, 40, 60); ORIGINAL = harness.STRATEGIES; RANDOM_REPLICATES = 5
 def seeds() -> tuple:
     """Seeds to run: PAIR_STUDY_SEEDS='400-429' (range) or '1,2,3'; default are the five study seeds."""
