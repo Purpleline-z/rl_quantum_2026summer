@@ -37,10 +37,21 @@ File: `data/original data/Quantum Label Data - Pairwise_Comparisonv1.8-relabeled
 
 ## Dates
 
-The 80 replacement outcomes are recorded in the later export with labeling times in 2026-09
-(export dated 2026-09-15); the v1.8 outcomes they replace were recorded 2025-12 to 2026-01.
-The export also contains nine conflict adjudications dated 2026-11-30; all nine are Twinned, which
-is excluded here, so they do not affect any experiment.
+The date of the relabeling itself is not established by the files. What the files record:
+
+- The timestamp stored with each of the 80 replacement outcomes (`labeled_at_original`, "the time as
+  exported") is in 2026-09, and the export is dated 2026-09-15. It is the time attached to the
+  comparison record in the original labeling system, not necessarily when the decision to change
+  the outcome was made. The v1.8 outcomes they replace carry 2025-12 to 2026-01.
+- The per-frame binary labels in the same package were entered 2026-09-14 to 2026-12-01, 977 of the
+  1,565 labeled frames in November (mostly 2026-11-20 and later).
+- The project owner states that the relabeling began in late November or December 2026; the files
+  neither confirm nor contradict this.
+- The export also contains nine conflict adjudications dated 2026-11-30; all nine are Twinned, which
+  is excluded here, so they do not affect any experiment.
+
+Use the provider's stated date in the report if it is documented; do not use the 2026-09 timestamp
+as the relabeling date.
 
 ## Not used
 
