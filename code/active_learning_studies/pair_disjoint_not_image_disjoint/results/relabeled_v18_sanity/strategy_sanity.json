@@ -1,0 +1,142 @@
+[
+ {
+  "seed": 42,
+  "strategy": "uncertainty",
+  "pool": 311,
+  "returned": 311,
+  "equals_pool": true
+ },
+ {
+  "seed": 42,
+  "strategy": "core_set",
+  "pool": 311,
+  "returned": 311,
+  "equals_pool": true
+ },
+ {
+  "seed": 42,
+  "strategy": "cluster_margin_pairwise",
+  "pool": 311,
+  "returned": 311,
+  "equals_pool": true
+ },
+ {
+  "seed": 42,
+  "strategy": "fisher_dopt",
+  "pool": 311,
+  "returned": 311,
+  "equals_pool": true
+ },
+ {
+  "seed": 79,
+  "strategy": "uncertainty",
+  "pool": 343,
+  "returned": 343,
+  "equals_pool": true
+ },
+ {
+  "seed": 79,
+  "strategy": "core_set",
+  "pool": 343,
+  "returned": 343,
+  "equals_pool": true
+ },
+ {
+  "seed": 79,
+  "strategy": "cluster_margin_pairwise",
+  "pool": 343,
+  "returned": 343,
+  "equals_pool": true
+ },
+ {
+  "seed": 79,
+  "strategy": "fisher_dopt",
+  "pool": 343,
+  "returned": 343,
+  "equals_pool": true
+ },
+ {
+  "seed": 123,
+  "strategy": "uncertainty",
+  "pool": 334,
+  "returned": 334,
+  "equals_pool": true
+ },
+ {
+  "seed": 123,
+  "strategy": "core_set",
+  "pool": 334,
+  "returned": 334,
+  "equals_pool": true
+ },
+ {
+  "seed": 123,
+  "strategy": "cluster_margin_pairwise",
+  "pool": 334,
+  "returned": 334,
+  "equals_pool": true
+ },
+ {
+  "seed": 123,
+  "strategy": "fisher_dopt",
+  "pool": 334,
+  "returned": 334,
+  "equals_pool": true
+ },
+ {
+  "seed": 202,
+  "strategy": "uncertainty",
+  "pool": 315,
+  "returned": 315,
+  "equals_pool": true
+ },
+ {
+  "seed": 202,
+  "strategy": "core_set",
+  "pool": 315,
+  "returned": 315,
+  "equals_pool": true
+ },
+ {
+  "seed": 202,
+  "strategy": "cluster_margin_pairwise",
+  "pool": 315,
+  "returned": 315,
+  "equals_pool": true
+ },
+ {
+  "seed": 202,
+  "strategy": "fisher_dopt",
+  "pool": 315,
+  "returned": 315,
+  "equals_pool": true
+ },
+ {
+  "seed": 303,
+  "strategy": "uncertainty",
+  "pool": 322,
+  "returned": 322,
+  "equals_pool": true
+ },
+ {
+  "seed": 303,
+  "strategy": "core_set",
+  "pool": 322,
+  "returned": 322,
+  "equals_pool": true
+ },
+ {
+  "seed": 303,
+  "strategy": "cluster_margin_pairwise",
+  "pool": 322,
+  "returned": 322,
+  "equals_pool": true
+ },
+ {
+  "seed": 303,
+  "strategy": "fisher_dopt",
+  "pool": 322,
+  "returned": 322,
+  "equals_pool": true
+ }
+]

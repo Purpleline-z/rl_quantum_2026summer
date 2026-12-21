@@ -1,0 +1,1 @@
+{"seed": 404, "condition": "full_pool", "anchor_weight": 0.0, "ideal_accuracy": 0.35714285714285715, "test_decisive_auc": 0.9743589743589745, "test_decisive_accuracy": 0.9148936170212766, "test_decisive_log_loss": 0.20700317494565992}
