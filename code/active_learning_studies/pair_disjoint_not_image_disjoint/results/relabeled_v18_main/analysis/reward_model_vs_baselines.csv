@@ -1,0 +1,17 @@
+reward model,baseline,reward acc,baseline acc,paired diff (pp) ± 95% CI
+anchors_only,imagenet_resnet18+logreg,0.891,0.947,-5.6 ± 1.2
+anchors_only,imagenet_vit_b_16+logreg,0.891,0.941,-5.0 ± 1.6
+anchors_only,raw_pixels_64+logreg,0.891,0.912,-2.1 ± 1.5
+anchors_only,simclr_resnet18+logreg,0.891,0.891,+0.0 ± 1.1
+initial_only,imagenet_resnet18+logreg,0.857,0.947,-9.0 ± 1.9
+initial_only,imagenet_vit_b_16+logreg,0.857,0.941,-8.4 ± 1.7
+initial_only,raw_pixels_64+logreg,0.857,0.912,-5.5 ± 1.9
+initial_only,simclr_resnet18+logreg,0.857,0.891,-3.4 ± 1.9
+random@60,imagenet_resnet18+logreg,0.857,0.947,-9.0 ± 1.8
+random@60,imagenet_vit_b_16+logreg,0.857,0.941,-8.4 ± 1.7
+random@60,raw_pixels_64+logreg,0.857,0.912,-5.5 ± 1.5
+random@60,simclr_resnet18+logreg,0.857,0.891,-3.3 ± 1.9
+fisher_dopt@60,imagenet_resnet18+logreg,0.867,0.947,-8.0 ± 1.6
+fisher_dopt@60,imagenet_vit_b_16+logreg,0.867,0.941,-7.4 ± 1.8
+fisher_dopt@60,raw_pixels_64+logreg,0.867,0.912,-4.5 ± 1.5
+fisher_dopt@60,simclr_resnet18+logreg,0.867,0.891,-2.3 ± 1.7

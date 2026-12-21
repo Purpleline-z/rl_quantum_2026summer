@@ -37,6 +37,8 @@ All numbers are from this repository's `code/active_learning_studies/` runs on `
 
 11. **Anchor-loss weight 4 for every fit (16 seeds, exploratory; `results/relabeled_v18_anchor4`).** Preference-AUC area vs Random: Cluster-Margin +1.3 (95% CI +0.7..+2.0, Holm p 0.004), Fisher +0.95 (p 0.31), Uncertainty +0.55 (p 0.31), Core-set +0.2; ideal-image accuracy: no strategy differs (all Holm p >= 0.25). So the direction (Cluster-Margin and Fisher a small plus on preference AUC, nothing on accuracy) holds with a different anchor weight, with the order of the two leaders changing between settings. The step count was not re-checked for this weight.
 
+12. **Reward model vs simple baselines, paired by seed (32 discovery seeds; `results/relabeled_v18_main/analysis/reward_model_vs_baselines.csv`).** Ideal-image accuracy difference, reward model minus baseline, in points (95% CI): anchors only vs SimCLR+logistic regression 0.0 (+-1.1), vs ImageNet ResNet-18+logreg -5.6 (+-1.2), vs raw pixels -2.1 (+-1.5); Random with 60 judgments vs ImageNet ResNet-18+logreg -9.0 (+-1.8); Fisher D-optimal with 60 judgments -8.0 (+-1.6). The reward model trained on anchors only is as accurate as a logistic regression on the same SimCLR features; adding pair labels at the default weight lowers it (item 9), and every ImageNet-feature baseline beats it.
+
 ## What this means for the target statement
 "A strategy reaches Random's classification accuracy with far fewer labels" cannot be supported on ideal-image accuracy: the curve is flat from zero labels. On held-out preference AUC there is a small, fairly consistent advantage for Fisher D-optimal (and Cluster-Margin) that did not reach the pre-registered threshold on the fresh seeds.
 
