@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Iterable
 
 import numpy as np
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -40,6 +41,7 @@ class FrozenFeatures:
     @torch.no_grad()
     def get(self, paths: Iterable) -> torch.Tensor:
         keys = [str(p) for p in paths]; missing = [k for k in dict.fromkeys(keys) if k not in self.cache]
+        if missing and os.environ.get("FEATURE_CACHE"): raise KeyError(f"{len(missing)} images missing from FEATURE_CACHE (e.g. {missing[0]}); refusing to mix encoders")
         for i in range(0, len(missing), 16):
             chunk = missing[i:i + 16]
             batch = torch.stack([self.tf(Image.open(k).convert("L")) for k in chunk])

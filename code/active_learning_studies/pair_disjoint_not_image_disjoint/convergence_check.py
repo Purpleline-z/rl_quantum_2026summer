@@ -6,7 +6,7 @@ and do the held-out metrics stop changing too?  Uses development seeds only; cho
 For each development seed, label count and learning rate one run of MAX_STEPS steps is recorded; training is deterministic, so a run of N steps
 is exactly the first N steps of a longer run.  Output: results/relabeled_v18_convergence/convergence.csv
 """
-import sys, tempfile, random
+import os, sys, tempfile, random
 from pathlib import Path
 import numpy as np, pandas as pd, torch
 import frozen_encoder_reward_head as frozen
@@ -14,8 +14,8 @@ import pair_preference_endpoint as endpoint
 import run_frozen_encoder_task3 as harness
 from sklearn.metrics import roc_auc_score
 
-HERE = Path(__file__).resolve().parent; DATA = HERE.parents[2] / "data"; CACHE = harness.OUT / "simclr_feature_cache.pt"
-OUT = HERE / "results" / "relabeled_v18_convergence"; MAX_STEPS = 6000; CHECK = (100, 300, 1000, 2000, 3000, 4500, 6000)
+HERE = Path(__file__).resolve().parent; DATA = HERE.parents[2] / "data"; CACHE = Path(os.environ["FEATURE_CACHE"]) if os.environ.get("FEATURE_CACHE") else harness.OUT / "simclr_feature_cache.pt"
+OUT = HERE / "results" / os.environ.get("CONVERGENCE_RESULTS", "relabeled_v18_convergence"); MAX_STEPS = 6000; CHECK = (100, 300, 1000, 2000, 3000, 4500, 6000)
 LRS = (1e-3, 3e-3, 1e-2); EXTRA_GROUPS = (0, 10, 40, 100)  # groups added to the 10 initial ones (100 ~ nearly the whole pool)
 
 class Wrap:  # evaluate_* only need .reward_head
