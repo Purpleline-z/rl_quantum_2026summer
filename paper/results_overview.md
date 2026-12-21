@@ -51,4 +51,4 @@ All numbers are from this repository's `code/active_learning_studies/` runs on `
 ## Not run (ready to run with the same driver)
 - Single-shot acquisition and batch size 5 as sensitivity checks, split A (with validation groups), extra Random replicates (`RELABELED_EXTRA_RANDOM=1`).
 
-13. **Strategy sanity check (`strategy_sanity.py`, `results/relabeled_v18_sanity/strategy_sanity.json`).** Each of the four selection rules was asked for as many judgments as the pool holds; every one returned exactly the whole pool (20 of 20 checks, seeds 202, 303, 400 and more), i.e. no rule silently drops candidates or returns duplicates.
+13. **Strategy sanity check (`strategy_sanity.py`, `results/relabeled_v18_sanity/strategy_sanity.json`).** Each of the four selection rules was asked for as many judgments as the pool holds; every one returned exactly the whole pool (20 of 20 checks: 4 rules x seeds 42, 79, 123, 202, 303), i.e. no rule silently drops candidates or returns duplicates.
