@@ -1,0 +1,22 @@
+Data Freeze Manifest — seed 442
+  Generated : 2026-12-21T12:04:58.912615+00:00
+  Git commit: fc5405613bcc3bf0f93cfe62f0b8fdc5fd04f0ce
+  Dataset   : v1.8-relabeled
+  Included classes: (1 x 1), c(6 x 2), (√13 x √13), HTR
+  Excluded classes: Twinned(2 x 1)
+
+Partition counts:
+  Initial labelled pair groups : 10
+  Candidate pool pair groups   : 158
+  Reference images             : 88
+  Utility-validation images    : 0
+  Outer-test images            : 56
+
+Forbidden-overlap audit (all must be 0):
+  exact_pair_overlap: 0
+  reference_test_identity_overlap: 0
+  utility_test_identity_overlap: 0
+  reference_utility_identity_overlap: 0
+  pairwise_image_identity_overlap_outer_test: 0
+  pairwise_image_identity_overlap_reference: 0
+  pairwise_image_identity_overlap_utility_validation: 0
