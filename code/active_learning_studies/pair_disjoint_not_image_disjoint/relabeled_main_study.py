@@ -19,6 +19,7 @@ import judgment_unit_study as jus
 import judgment_unit_strategies as ju
 
 jus.BUDGETS = (10, 20, 30, 40, 50, 60)
+jus.ROUND = int(os.environ.get("RELABELED_ROUND", jus.ROUND))  # sensitivity check: rounds of 5 judgments instead of 10
 MAIN = ("uncertainty", "core_set", "cluster_margin_pairwise", "fisher_dopt")
 # Random replicates 0 and 1 first (replicate 1 vs 0 is the Random-vs-Random check); replicates 2-4 only on request (RELABELED_EXTRA_RANDOM=1)
 jus.strategy_names = lambda: (["random", "random_r1"] + list(MAIN)) if not os.environ.get("RELABELED_EXTRA_RANDOM") else ["random_r2", "random_r3", "random_r4"]
