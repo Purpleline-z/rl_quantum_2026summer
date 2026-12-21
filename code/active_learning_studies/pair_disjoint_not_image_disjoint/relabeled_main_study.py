@@ -23,6 +23,8 @@ jus.ROUND = int(os.environ.get("RELABELED_ROUND", jus.ROUND))  # sensitivity che
 MAIN = ("uncertainty", "core_set", "cluster_margin_pairwise", "fisher_dopt")
 # Random replicates 0 and 1 first (replicate 1 vs 0 is the Random-vs-Random check); replicates 2-4 only on request (RELABELED_EXTRA_RANDOM=1)
 jus.strategy_names = lambda: (["random", "random_r1"] + list(MAIN)) if not os.environ.get("RELABELED_EXTRA_RANDOM") else ["random_r2", "random_r3", "random_r4"]
+if os.environ.get("RELABELED_STRATEGIES"):  # explicit strategy list (e.g. the rules that were significant in the earlier study); Random replicates 0 and 1 are always included
+    jus.strategy_names = lambda: ["random", "random_r1"] + os.environ["RELABELED_STRATEGIES"].split(",")
 if os.environ.get("RELABELED_ANCHOR_WEIGHT"):  # robustness check: weight of the reference-anchor loss in every fit (default 0.25)
     _orig_train = frozen.train_model
     frozen.train_model = lambda *a, **k: _orig_train(*a, **{**k, "anchor_weight": float(os.environ["RELABELED_ANCHOR_WEIGHT"])})
