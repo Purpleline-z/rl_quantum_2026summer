@@ -48,7 +48,7 @@ def finetune(init: str, seed: int, split: dict) -> dict:
     torch.manual_seed(seed); np.random.seed(seed)
     classes = list(proto.CLASSES)
     ref_paths, ref_y = proto.flatten(split["references"]); util_paths, util_y = proto.flatten(split["utility"]); test_paths, test_y = proto.flatten(split["test"])
-    x_ref, x_util, x_test = load_tensors(ref_paths), load_tensors(util_paths), load_tensors(test_paths)
+    x_ref, x_test = load_tensors(ref_paths), load_tensors(test_paths); x_util = load_tensors(util_paths) if len(util_paths) else x_ref[:0]
     y_ref = torch.tensor([classes.index(c) for c in ref_y])
     model = nn.Sequential(feats.resnet18_encoder(init, seed), nn.Flatten(), nn.Linear(512, len(classes)))
     optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
@@ -59,9 +59,11 @@ def finetune(init: str, seed: int, split: dict) -> dict:
             idx = order[i:i + BATCH]
             if len(idx) < 2: continue  # BatchNorm needs more than one row
             optimizer.zero_grad(); nn.functional.cross_entropy(model(x_ref[idx]), y_ref[idx]).backward(); optimizer.step()
+        if len(util_y) == 0: continue  # no utility-validation images (88 reference / 56 test split): train the full MAX_EPOCHS, no epoch selection
         utility_curve.append(float((predict(model, x_util, classes) == util_y).mean()))
         if utility_curve[-1] > best: best, best_state = utility_curve[-1], copy.deepcopy(model.state_dict())  # strict '>' keeps the earliest best epoch
-    chosen = select_epoch(utility_curve); model.load_state_dict(best_state)
+    if len(util_y) == 0: chosen, best = MAX_EPOCHS, float('nan')
+    else: chosen = select_epoch(utility_curve); model.load_state_dict(best_state)
     pred = predict(model, x_test, classes)  # the one and only look at the outer test
     return {"pred": pred, "truth": test_y, "paths": test_paths, "epoch": chosen, "utility_accuracy": best, "n_reference": len(ref_y)}
 
