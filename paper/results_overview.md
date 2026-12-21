@@ -1,0 +1,35 @@
+# Results overview: relabeled v1.8 data (written for the author; not paper text)
+
+All numbers are from this repository's `code/active_learning_studies/` runs on `v1.8-relabeled` (521 judgments, 168 pair groups; Twinned excluded; confidence ignored). CPU only.
+
+## What was run
+- **Setup**: frozen SimCLR features, small reward head, recipe fixed by a convergence rule (lr 3e-3, 3000 full-batch steps; `results/relabeled_v18_convergence`, development seeds 42/79/123, not used in any comparison). Ideal images per seed: 88 reference / 56 test / no validation set. Pair split: classifier2-style (20% of groups held out as test; groups sharing an image with them dropped). Unit: one (pair, type) judgment. Start: the 10 initial groups. Rounds of 10 judgments up to 60. Strategies: Random (2 replicates), Uncertainty, Core-set, Cluster-Margin, Fisher D-optimal.
+- **Discovery set**: 32 seeds (202, 303, 400-429), `results/relabeled_v18_main`. **Confirmation set**: 32 new seeds (430-461), `results/relabeled_v18_confirm`, hypotheses written beforehand in `paper/relabeled_v18_confirmation_preregistration.md`. Pooled 64-seed table: `results/relabeled_v18_pooled` (exploratory).
+- **Reference conditions** (discovery seeds): anchors only, initial groups only, all pool labels, all pool labels with winners shuffled within type.
+- **Classification baselines** (reference images only, no pair labels, same split): 32 seeds frozen features (`classification_baselines/results/relabeled_v18_frozen`), fine-tuning on 11 seeds so far (`..._finetune`).
+- Analysis script: `analyze_relabeled.py` (paired by seed; Holm correction; bootstrap CIs). Tables and figure: `results/*/analysis/` (`summary.md`, `paired_vs_random.csv`, `aubc_and_labels_saved.csv`, `curves.pdf`).
+
+## Findings
+1. **Ideal-image type accuracy does not depend on pair labels or strategy.** Anchors only 0.891; initial groups only 0.857; all pool labels 0.863; every strategy 0.86-0.88 at every budget; no paired difference to Random is significant (all Holm p = 1.0 in discovery and confirmation). With shuffled labels accuracy falls to 0.760, so labels are not ignored, but correct labels do not raise accuracy above anchors alone.
+2. **Held-out preference AUC rises with labels, and strategies differ slightly.** Initial 0.893 -> Random at 60 judgments 0.906 -> all pool labels 0.918; shuffled labels 0.596 (labels carry real signal). Area under the budget curve, strategy minus Random (points of AUC):
+
+| strategy | discovery (32) | confirmation (32), Holm p | pooled (64, exploratory), Holm p |
+|---|---|---|---|
+| Fisher D-optimal | +1.2 (p 0.006) | +1.3 (0.071) | +1.25 (0.0007) |
+| Cluster-Margin | +1.0 (0.106) | +1.2 (0.082) | +1.1 (0.013) |
+| Uncertainty | +0.4 (0.51) | +1.0 (0.082) | +0.65 (0.15) |
+| Core-set | +1.0 (0.096) | -1.4 (0.071) | -0.2 (0.64) |
+
+   Pre-registered confirmation criterion (Holm p < 0.05) was **not met** by any strategy; Fisher D-optimal and Cluster-Margin replicate in direction and size (unadjusted p 0.018 and 0.041), Core-set does not replicate (sign flips). The pooled table is exploratory and was chosen after seeing both sets.
+3. **Size of the effect.** The strategy gains are about 1 point of AUC on a curve that Random itself moves by under 1 point between 10 and 60 judgments (all pool labels: +2.5 over initial). "Labels saved" is therefore only defined for the preference AUC and is very sensitive: pooled, Fisher reaches Random's 60-judgment AUC at the first checkpoint (10 judgments; bootstrap interval 64%-83% saved, 83% is the maximum the grid can show). It is **not** defined for accuracy (Random's curve is flat), and it describes a gain of under one AUC point.
+4. **Baselines using only the 88 reference images beat the reward model on this endpoint.** Accuracy (mean over seeds): ImageNet ResNet-18 features + logistic regression 0.947; ImageNet ViT-B/16 0.941; ImageNet ResNet-50 0.930; raw 64x64 pixels + logistic regression 0.912; SimCLR features + logistic regression 0.891 (1-NN 0.879); fine-tuned ResNet-18 from ImageNet 0.925, from random 0.873, from SimCLR 0.818 (11 seeds, large spread). The reward model with pair labels reaches 0.86-0.88.
+5. **Convergence note.** Training loss keeps falling slowly with more steps, held-out preference log-loss gets worse with more steps (over-confidence) while accuracy and AUC are flat; log-loss is therefore only a secondary metric, and no temperature calibration was done (no validation set).
+
+## What this means for the target statement
+"A strategy reaches Random's classification accuracy with far fewer labels" cannot be supported on ideal-image accuracy: the curve is flat from zero labels. On held-out preference AUC there is a small, fairly consistent advantage for Fisher D-optimal (and Cluster-Margin) that did not reach the pre-registered threshold on the fresh seeds.
+
+## Caveats
+- 56 test images per seed (about +-0.045 accuracy per seed); preference test sets are 34 groups with 38-60 decisive judgments per seed.
+- Preference endpoint decisive rows only; ties and n/a are not scored.
+- Fine-tuning baselines: 11 seeds, 30 epochs fixed (no validation set), CPU.
+- Convergence rule and recipe were fixed on SimCLR features; other features would need their own check.
