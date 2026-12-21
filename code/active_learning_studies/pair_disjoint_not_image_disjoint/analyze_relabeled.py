@@ -12,9 +12,9 @@ from scipy import stats
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 import os
-ROOT = Path(__file__).resolve().parent / "results" / os.environ.get("ANALYSIS_RESULTS", "relabeled_v18_main") / "B_groups"; OUT = ROOT.parent / "analysis"; OUT.mkdir(exist_ok=True, parents=True)
+ROOT = Path(__file__).resolve().parent / "results" / os.environ.get("ANALYSIS_RESULTS", "relabeled_v18_main") / os.environ.get("ANALYSIS_GROUPS", "B_groups"); OUT = ROOT.parent / "analysis"; OUT.mkdir(exist_ok=True, parents=True)
 BUDGETS = (10, 20, 30, 40, 50, 60); METRICS = ("ideal_accuracy", "test_decisive_auc", "test_decisive_accuracy", "test_decisive_log_loss")
-STRATS = ("uncertainty", "core_set", "cluster_margin_pairwise", "fisher_dopt"); RANDOMS_ALL = ("random", "random_r1", "random_r2", "random_r3", "random_r4")
+STRATS = tuple(os.environ["ANALYSIS_STRATS"].split(",")) if os.environ.get("ANALYSIS_STRATS") else ("uncertainty", "core_set", "cluster_margin_pairwise", "fisher_dopt"); RANDOMS_ALL = ("random", "random_r1", "random_r2", "random_r3", "random_r4")
 rng = np.random.default_rng(12345)
 
 rows = []

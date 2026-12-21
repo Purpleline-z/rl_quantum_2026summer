@@ -33,8 +33,8 @@ def select_epoch(utility_accuracy: list[float]) -> int:
     return int(np.argmax(utility_accuracy)) + 1
 
 
-def load_tensors(paths: list[Path]) -> torch.Tensor:
-    tf = feats.paper_transform()
+def load_tensors(paths: list[Path], vit: bool = False) -> torch.Tensor:
+    tf = feats.imagenet_transform() if vit else feats.paper_transform()
     return torch.stack([tf(Image.open(p).convert("L")) for p in paths])
 
 
@@ -48,10 +48,11 @@ def finetune(init: str, seed: int, split: dict) -> dict:
     torch.manual_seed(seed); np.random.seed(seed)
     classes = list(proto.CLASSES)
     ref_paths, ref_y = proto.flatten(split["references"]); util_paths, util_y = proto.flatten(split["utility"]); test_paths, test_y = proto.flatten(split["test"])
-    x_ref, x_test = load_tensors(ref_paths), load_tensors(test_paths); x_util = load_tensors(util_paths) if len(util_paths) else x_ref[:0]
+    vit = init == "vit_imagenet"  # ImageNet ViT-B/16 (torchvision weights), ImageNet preprocessing, lower learning rate (2e-5, usual for ViT fine-tuning; fixed, not tuned)
+    x_ref, x_test = load_tensors(ref_paths, vit), load_tensors(test_paths, vit); x_util = load_tensors(util_paths, vit) if len(util_paths) else x_ref[:0]
     y_ref = torch.tensor([classes.index(c) for c in ref_y])
-    model = nn.Sequential(feats.resnet18_encoder(init, seed), nn.Flatten(), nn.Linear(512, len(classes)))
-    optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
+    model = nn.Sequential(feats.torchvision_imagenet("vit_b_16"), nn.Flatten(), nn.Linear(768, len(classes))) if vit else nn.Sequential(feats.resnet18_encoder(init, seed), nn.Flatten(), nn.Linear(512, len(classes)))
+    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5 if vit else LR, weight_decay=WEIGHT_DECAY)
     best_state, utility_curve, best = None, [], -1.0
     for epoch in range(1, MAX_EPOCHS + 1):
         model.train(); order = torch.randperm(len(x_ref))
@@ -78,7 +79,7 @@ def main() -> None:
     for seed in parse_seeds(args.seeds):
         split = proto.load_split(seed); proto.assert_no_overlap(split)
         for init in args.inits.split(","):
-            name = f"finetune_{init}_resnet18"
+            name = f"finetune_{init}_resnet18" if init != "vit_imagenet" else "finetune_imagenet_vit_b_16"
             if (seed, name) in done: continue
             t = time.time(); out = finetune(init, seed, split)
             row = {"seed": seed, "extractor": name, "head": "finetune_ce", "n_reference": out["n_reference"], **proto.score(out["truth"], out["pred"]),
