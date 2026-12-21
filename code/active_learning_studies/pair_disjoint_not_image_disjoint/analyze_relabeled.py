@@ -11,7 +11,8 @@ import numpy as np, pandas as pd
 from scipy import stats
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parent / "results" / "relabeled_v18_main" / "B_groups"; OUT = ROOT.parent / "analysis"; OUT.mkdir(exist_ok=True, parents=True)
+import os
+ROOT = Path(__file__).resolve().parent / "results" / os.environ.get("ANALYSIS_RESULTS", "relabeled_v18_main") / "B_groups"; OUT = ROOT.parent / "analysis"; OUT.mkdir(exist_ok=True, parents=True)
 BUDGETS = (10, 20, 30, 40, 50, 60); METRICS = ("ideal_accuracy", "test_decisive_auc", "test_decisive_accuracy", "test_decisive_log_loss")
 STRATS = ("uncertainty", "core_set", "cluster_margin_pairwise", "fisher_dopt"); RANDOMS_ALL = ("random", "random_r1", "random_r2", "random_r3", "random_r4")
 rng = np.random.default_rng(12345)
@@ -79,10 +80,12 @@ for metric in ("ideal_accuracy", "test_decisive_auc"):
                 n = need(cs, cr[BUDGETS.index(target_b)]); vals.append((target_b - n) / target_b if n == n else np.nan)
             cs0 = np.array([W[(s, b)].mean() for b in BUDGETS]); cr0 = np.array([rmean[b].mean() for b in BUDGETS]); n0 = need(cs0, cr0[BUDGETS.index(target_b)])
             saved[target_b] = ((target_b - n0) / target_b if n0 == n0 else float("nan"), *np.nanpercentile(vals, [2.5, 97.5]), float(np.mean(np.isnan(vals))))
-        extra.append({"metric": metric, "strategy": s, "aubc_diff_vs_random": aubc.mean(), "aubc_lo": lo, "aubc_hi": hi,
+        extra.append({"metric": metric, "strategy": s, "aubc_diff_vs_random": aubc.mean(), "aubc_lo": lo, "aubc_hi": hi, "aubc_p": stats.ttest_1samp(aubc, 0.0).pvalue,
                       **{f"saved_vs_random_at_{k}": v[0] for k, v in saved.items()}, **{f"saved_{k}_lo": v[1] for k, v in saved.items()}, **{f"saved_{k}_hi": v[2] for k, v in saved.items()},
                       **{f"saved_{k}_share_unreachable": v[3] for k, v in saved.items()}})
-pd.DataFrame(extra).to_csv(OUT / "aubc_and_labels_saved.csv", index=False)
+ex = pd.DataFrame(extra)
+for m in ex.metric.unique(): ex.loc[ex.metric == m, "aubc_p_holm"] = holm(ex.loc[ex.metric == m, "aubc_p"].to_numpy())
+extra = ex.to_dict("records"); ex.to_csv(OUT / "aubc_and_labels_saved.csv", index=False)
 
 # summary
 pd.set_option("display.width", 220); pd.set_option("display.max_columns", 30)
