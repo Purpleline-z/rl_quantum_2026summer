@@ -1,13 +1,13 @@
 class,path,split
-(1 x 1),/tmp/tmpiljg1_sm/original data/STO_ideal_1x1/0_1.png,test
-c(6 x 2),/tmp/tmpiljg1_sm/original data/STO_ideal_c6x2/1_2.png,test
-(√13 x √13),/tmp/tmpiljg1_sm/original data/STO_ideal_RT13/3_1.png,test
-HTR,/tmp/tmpiljg1_sm/original data/STO_ideal_HTR/2_1.png,test
-(1 x 1),/tmp/tmpiljg1_sm/original data/STO_ideal_1x1/0_0.png,utility_validation
-c(6 x 2),/tmp/tmpiljg1_sm/original data/STO_ideal_c6x2/1_1.png,utility_validation
-(√13 x √13),/tmp/tmpiljg1_sm/original data/STO_ideal_RT13/3_2.png,utility_validation
-HTR,/tmp/tmpiljg1_sm/original data/STO_ideal_HTR/2_2.png,utility_validation
-(1 x 1),/tmp/tmpiljg1_sm/original data/STO_ideal_1x1/0_2.png,reference
-c(6 x 2),/tmp/tmpiljg1_sm/original data/STO_ideal_c6x2/1_0.png,reference
-(√13 x √13),/tmp/tmpiljg1_sm/original data/STO_ideal_RT13/3_0.png,reference
-HTR,/tmp/tmpiljg1_sm/original data/STO_ideal_HTR/2_0.png,reference
+(1 x 1),/tmp/tmpc93rodmd/original data/STO_ideal_1x1/0_1.png,test
+c(6 x 2),/tmp/tmpc93rodmd/original data/STO_ideal_c6x2/1_2.png,test
+(√13 x √13),/tmp/tmpc93rodmd/original data/STO_ideal_RT13/3_1.png,test
+HTR,/tmp/tmpc93rodmd/original data/STO_ideal_HTR/2_1.png,test
+(1 x 1),/tmp/tmpc93rodmd/original data/STO_ideal_1x1/0_0.png,utility_validation
+c(6 x 2),/tmp/tmpc93rodmd/original data/STO_ideal_c6x2/1_1.png,utility_validation
+(√13 x √13),/tmp/tmpc93rodmd/original data/STO_ideal_RT13/3_2.png,utility_validation
+HTR,/tmp/tmpc93rodmd/original data/STO_ideal_HTR/2_2.png,utility_validation
+(1 x 1),/tmp/tmpc93rodmd/original data/STO_ideal_1x1/0_2.png,reference
+c(6 x 2),/tmp/tmpc93rodmd/original data/STO_ideal_c6x2/1_0.png,reference
+(√13 x √13),/tmp/tmpc93rodmd/original data/STO_ideal_RT13/3_0.png,reference
+HTR,/tmp/tmpc93rodmd/original data/STO_ideal_HTR/2_0.png,reference
