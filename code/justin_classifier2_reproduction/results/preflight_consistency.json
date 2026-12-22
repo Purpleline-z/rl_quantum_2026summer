@@ -1,0 +1,20 @@
+{
+ "upstream_train_unified.py_identical": true,
+ "upstream_evaluate.py_identical": true,
+ "adapter_calls_unmodified_train": true,
+ "max_abs_diff_bank_vs_framework_encoder": 0.0,
+ "max_abs_diff_bank_vs_justin_encoder": 0.0,
+ "encoder_weights_identical(framework vs Justin)": true,
+ "max_abs_diff_framework_vs_justin_features": 0.0,
+ "recipe_in_train_source": {
+  "AdamW(model.parameters(), lr=lr, weight_decay=1e-4)": true,
+  "CosineAnnealingLR(optimizer, T_max=epochs)": true,
+  "clip_grad_norm_(model.parameters(), max_norm=1.0)": true,
+  "batch_size=16": true,
+  "samples_per_epoch=500": true,
+  "epochs=30": true
+ },
+ "dropout_p": [
+  0.1
+ ]
+}

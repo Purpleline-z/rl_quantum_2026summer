@@ -1,0 +1,326 @@
+{
+"seed42/permute/uncertainty/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/uncertainty/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/uncertainty/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/core_set/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/core_set/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/core_set/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/cluster_margin_pairwise/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/cluster_margin_pairwise/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/cluster_margin_pairwise/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/fisher_dopt/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/fisher_dopt/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/permute/fisher_dopt/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/uncertainty/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/uncertainty/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/uncertainty/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/core_set/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/core_set/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/core_set/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/cluster_margin_pairwise/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/cluster_margin_pairwise/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/cluster_margin_pairwise/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/fisher_dopt/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/fisher_dopt/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/flip/fisher_dopt/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed42/positive_control_revealed_labels_flipped/uncertainty/30": {
+"selection_changed": true
+},
+"seed42/positive_control_revealed_labels_flipped/fisher_dopt/30": {
+"selection_changed": true
+},
+"seed42/positive_control_revealed_labels_flipped/cluster_margin_pairwise/30": {
+"selection_changed": true
+},
+"seed42/positive_control_revealed_labels_flipped/core_set/30": {
+"selection_changed": false
+},
+"seed79/permute/uncertainty/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/uncertainty/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/uncertainty/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/core_set/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/core_set/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/core_set/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/cluster_margin_pairwise/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/cluster_margin_pairwise/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/cluster_margin_pairwise/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/fisher_dopt/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/fisher_dopt/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/permute/fisher_dopt/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/uncertainty/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/uncertainty/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/uncertainty/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/core_set/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/core_set/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/core_set/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/cluster_margin_pairwise/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/cluster_margin_pairwise/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/cluster_margin_pairwise/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/fisher_dopt/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/fisher_dopt/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/flip/fisher_dopt/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed79/positive_control_revealed_labels_flipped/uncertainty/30": {
+"selection_changed": true
+},
+"seed79/positive_control_revealed_labels_flipped/fisher_dopt/30": {
+"selection_changed": true
+},
+"seed79/positive_control_revealed_labels_flipped/cluster_margin_pairwise/30": {
+"selection_changed": true
+},
+"seed79/positive_control_revealed_labels_flipped/core_set/30": {
+"selection_changed": false
+},
+"seed123/permute/uncertainty/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/uncertainty/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/uncertainty/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/core_set/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/core_set/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/core_set/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/cluster_margin_pairwise/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/cluster_margin_pairwise/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/cluster_margin_pairwise/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/fisher_dopt/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/fisher_dopt/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/permute/fisher_dopt/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/uncertainty/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/uncertainty/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/uncertainty/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/core_set/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/core_set/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/core_set/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/cluster_margin_pairwise/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/cluster_margin_pairwise/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/cluster_margin_pairwise/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/fisher_dopt/10": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/fisher_dopt/30": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/flip/fisher_dopt/60": {
+"deterministic": true,
+"unchanged_under_hidden_outcome_change": true
+},
+"seed123/positive_control_revealed_labels_flipped/uncertainty/30": {
+"selection_changed": true
+},
+"seed123/positive_control_revealed_labels_flipped/fisher_dopt/30": {
+"selection_changed": true
+},
+"seed123/positive_control_revealed_labels_flipped/cluster_margin_pairwise/30": {
+"selection_changed": true
+},
+"seed123/positive_control_revealed_labels_flipped/core_set/30": {
+"selection_changed": false
+}
+}
