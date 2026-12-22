@@ -7,7 +7,7 @@ Everything below was re-checked against the result files, not against notes: cel
 - **Classification accuracy of ideal images (the application endpoint): no active-learning strategy beats Random.** Anchors only (no pair labels) 0.891, initial groups 0.857, all pool labels 0.863, shuffled labels 0.760; all five strategies 0.86-0.88 at every budget; gains over Random in area under the budget curve are -0.1 to +0.4 points, Holm p = 1.0 (32 discovery seeds, Random averaged over 5 replicates), and the same on 32 confirmation seeds, on ImageNet features, with single-shot acquisition, rounds of 5, anchor weight 4, Split A, and the original v1.8 labels.
 - **Pair-preference AUC: a small effect of about 1 point, Fisher D-optimal the most stable one.** Discovery +0.97 (Holm 0.015, 5 Random replicates); confirmation seeds: the preregistered analysis (2 Random replicates) gives +1.3 (Holm 0.071, criterion Holm < 0.05 **not met**), the post-hoc sensitivity analysis with 5 replicates gives +1.2 (Holm 0.021) and also Cluster-Margin +1.1 (Holm 0.044), Uncertainty +0.8 (Holm 0.044) and Core-set -1.5 (Holm 0.021, worse than Random); pooled 64 seeds Fisher +1.09 (Holm 0.0003), Cluster-Margin +0.98 (Holm 0.007) (exploratory); ImageNet features +1.6 (Holm 0.021); original labels +1.4 (Holm 0.001).
 - **The wished-for statement "a strategy reaches Random's accuracy with X% fewer labels" is not supported by these data** (Random's accuracy curve is flat, so no label saving can be defined; the analysis code returns "n/a" by design).
-- A simple classifier on the 88 reference images matches (SimCLR features + logistic regression 0.891) or beats (ImageNet ResNet-18 features 0.947, fine-tuned ImageNet ResNet-18 0.940, ViT-B/16 0.941/0.946) the reward model (0.86-0.89).
+- A simple classifier on the 88 reference images matches (SimCLR features + logistic regression 0.891) or beats (ImageNet ResNet-18 features 0.947, fine-tuned ImageNet ResNet-18 0.940, fine-tuned ViT-B/16 0.941) the reward model (0.86-0.89).
 - One unconfirmed lead: cluster-quota (all heads), +1.1 accuracy points in both seed halves (item 15, 15b), not significant on the confirmation half (Holm 0.19).
 
 ## 2. Requirement-by-requirement evidence
@@ -21,7 +21,7 @@ Everything below was re-checked against the result files, not against notes: cel
 | 5 | Unit = one (pair, type) judgment, batch of 10, budgets 10..60, 10 initial groups, split B main | `jus.BUDGETS=(10..60)`, `ROUND=10`; main: 192 sequential cells for 32 seeds (+96 extra Random cells) | done |
 | 6 | No validation set in the main experiment; ideal images 88 reference / 56 test | `data_freeze/` manifests, `exit_codes.txt`: 67 lines, 67 zeros (seeds 42, 79, 123, 202, 303, 400-461); split 88/56/0 SHA-256 audit | done |
 | 7 | Convergence checked BEFORE comparing | `convergence_check.py`; `results/relabeled_v18_convergence`, `results/imagenet_convergence`; frozen recipe lr 3e-3, 3000 full-batch steps in `results/relabeled_v18/schedule.json`, committed before the main run (git history) | done |
-| 8 | Fair comparison, all baselines re-run | Frozen-feature baselines x {1-NN, 5-NN, logistic, prototype}: 32 seeds (`classification_baselines/results/relabeled_v18_frozen`); fine-tuning ResNet-18 ImageNet/SimCLR/random: 32 seeds each (`relabeled_v18_finetune_all`, merged by `merge_finetune.py`: 32/32/32 rows); ViT-B/16 fine-tuning: 4 seeds only | done, with one limit: ViT-B/16 fine-tuning 4 of 32 seeds (CPU time) |
+| 8 | Fair comparison, all baselines re-run | Frozen-feature baselines x {1-NN, 5-NN, logistic, prototype}: 32 seeds (`classification_baselines/results/relabeled_v18_frozen`); fine-tuning ResNet-18 ImageNet/SimCLR/random: 32 seeds each (`relabeled_v18_finetune_all`, merged by `merge_finetune.py`: 32/32/32 rows); ViT-B/16 fine-tuning: 32 seeds (0.941; merged in `relabeled_v18_finetune_all`) | done |
 | 9 | Single-shot acquisition (the original base unit) | `results/relabeled_v18_single`: 224 cells, 32 seeds; no strategy beats Random | done (it was run after the sequential study, which you criticised; reason and correction in `experiment_protocol.md`) |
 | 10 | Discovery vs confirmation seeds, hypotheses fixed before confirmation | `paper/relabeled_v18_confirmation_preregistration.md` (committed before seeds 430-461 ran); `relabeled_v18_confirm`: 224 cells, 32 seeds; criterion Holm < 0.05 not met | done |
 | 11 | Statistics: paired by seed, Holm, bootstrap CI, area under budget curve, labels saved with guard | `analyze_relabeled.py`; `results/*/analysis/{summary.md,paired_vs_random.csv,aubc_and_labels_saved.csv,curves.pdf}` | done |
@@ -40,7 +40,7 @@ Everything below was re-checked against the result files, not against notes: cel
 
 ## 3. Not done or limited (listed so they are not silently dropped)
 
-- ViT-B/16 fine-tuning has 4 seeds (202, 303, 400, 401), lr 2e-5 fixed, not tuned.
+- ViT-B/16 fine-tuning uses a fixed lr of 2e-5 and 30 epochs, not tuned (no validation set).
 - Extra Random replicates were not added for the secondary studies (single-shot, batch 5, ImageNet, anchor 4, Split A, old-label control, old-significant rules).
 - Graph strategy (Justin's) was postponed on your instruction.
 - Split A used 16 seeds, and its 20 validation groups were not used for any calibration.
