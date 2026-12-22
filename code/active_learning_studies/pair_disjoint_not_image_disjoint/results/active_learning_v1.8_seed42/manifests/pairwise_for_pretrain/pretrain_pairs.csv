@@ -1,5 +1,5 @@
 Image1_Path,Image2_Path,Reconstruction_Type,Winner,canonical_type,pair_id,resolved_img1,resolved_img2,type_idx,confidence_weight
-Trajectories/1/1_1.png,Trajectories/1/1_2.png,c(6 x 2),2,c(6 x 2),Trajectories/1/1_1.png || Trajectories/1/1_2.png,/tmp/tmpc93rodmd/original data/Trajectories/1/1_1.png,/tmp/tmpc93rodmd/original data/Trajectories/1/1_2.png,2,1.0
-Trajectories/2/2_0.png,Trajectories/2/2_1.png,HTR,1,HTR,Trajectories/2/2_0.png || Trajectories/2/2_1.png,/tmp/tmpc93rodmd/original data/Trajectories/2/2_0.png,/tmp/tmpc93rodmd/original data/Trajectories/2/2_1.png,4,1.0
-Trajectories/3/3_0.png,Trajectories/3/3_1.png,(√13 x √13),1,(√13 x √13),Trajectories/3/3_0.png || Trajectories/3/3_1.png,/tmp/tmpc93rodmd/original data/Trajectories/3/3_0.png,/tmp/tmpc93rodmd/original data/Trajectories/3/3_1.png,3,1.0
-Trajectories/0/0_0.png,Trajectories/0/0_1.png,(1 x 1),1,(1 x 1),Trajectories/0/0_0.png || Trajectories/0/0_1.png,/tmp/tmpc93rodmd/original data/Trajectories/0/0_0.png,/tmp/tmpc93rodmd/original data/Trajectories/0/0_1.png,0,1.0
+Trajectories/1/1_1.png,Trajectories/1/1_2.png,c(6 x 2),2,c(6 x 2),Trajectories/1/1_1.png || Trajectories/1/1_2.png,/tmp/tmpwuqo7dg5/original data/Trajectories/1/1_1.png,/tmp/tmpwuqo7dg5/original data/Trajectories/1/1_2.png,2,1.0
+Trajectories/2/2_0.png,Trajectories/2/2_1.png,HTR,1,HTR,Trajectories/2/2_0.png || Trajectories/2/2_1.png,/tmp/tmpwuqo7dg5/original data/Trajectories/2/2_0.png,/tmp/tmpwuqo7dg5/original data/Trajectories/2/2_1.png,4,1.0
+Trajectories/3/3_0.png,Trajectories/3/3_1.png,(√13 x √13),1,(√13 x √13),Trajectories/3/3_0.png || Trajectories/3/3_1.png,/tmp/tmpwuqo7dg5/original data/Trajectories/3/3_0.png,/tmp/tmpwuqo7dg5/original data/Trajectories/3/3_1.png,3,1.0
+Trajectories/0/0_0.png,Trajectories/0/0_1.png,(1 x 1),1,(1 x 1),Trajectories/0/0_0.png || Trajectories/0/0_1.png,/tmp/tmpwuqo7dg5/original data/Trajectories/0/0_0.png,/tmp/tmpwuqo7dg5/original data/Trajectories/0/0_1.png,0,1.0
