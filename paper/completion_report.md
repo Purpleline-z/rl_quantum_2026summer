@@ -5,7 +5,7 @@ Everything below was re-checked against the result files, not against notes: cel
 ## 1. Headline (what the data say)
 
 - **Classification accuracy of ideal images (the application endpoint): no active-learning strategy beats Random.** Anchors only (no pair labels) 0.891, initial groups 0.857, all pool labels 0.863, shuffled labels 0.760; all five strategies 0.86-0.88 at every budget; gains over Random in area under the budget curve are -0.1 to +0.4 points, Holm p = 1.0 (32 discovery seeds, Random averaged over 5 replicates), and the same on 32 confirmation seeds, on ImageNet features, with single-shot acquisition, rounds of 5, anchor weight 4, Split A, and the original v1.8 labels.
-- **Pair-preference AUC: a small effect of about 1 point, Fisher D-optimal the only one that is stable.** Discovery +0.97 (Holm 0.015, 5 Random replicates), confirmation +1.3 (unadjusted p 0.018, Holm 0.071, preregistered criterion Holm < 0.05 not met), pooled 64 seeds +1.25 (Holm 0.0007, exploratory), ImageNet features +1.6 (Holm 0.021), original labels +1.4 (Holm 0.001).
+- **Pair-preference AUC: a small effect of about 1 point, Fisher D-optimal the most stable one.** Discovery +0.97 (Holm 0.015, 5 Random replicates); confirmation seeds: the preregistered analysis (2 Random replicates) gives +1.3 (Holm 0.071, criterion Holm < 0.05 **not met**), the post-hoc sensitivity analysis with 5 replicates gives +1.2 (Holm 0.021) and also Cluster-Margin +1.1 (Holm 0.044), Uncertainty +0.8 (Holm 0.044) and Core-set -1.5 (Holm 0.021, worse than Random); pooled 64 seeds Fisher +1.09 (Holm 0.0003), Cluster-Margin +0.98 (Holm 0.007) (exploratory); ImageNet features +1.6 (Holm 0.021); original labels +1.4 (Holm 0.001).
 - **The wished-for statement "a strategy reaches Random's accuracy with X% fewer labels" is not supported by these data** (Random's accuracy curve is flat, so no label saving can be defined; the analysis code returns "n/a" by design).
 - A simple classifier on the 88 reference images matches (SimCLR features + logistic regression 0.891) or beats (ImageNet ResNet-18 features 0.947, fine-tuned ImageNet ResNet-18 0.940, ViT-B/16 0.941/0.946) the reward model (0.86-0.89).
 - One unconfirmed lead: cluster-quota (all heads), +1.1 accuracy points in both seed halves (item 15, 15b), not significant on the confirmation half (Holm 0.19).
@@ -34,14 +34,14 @@ Everything below was re-checked against the result files, not against notes: cel
 | 18 | Original-label control with the new protocol | `results/oldlabels_v18_main`: 224 cells, 32 seeds; comparison `results/oldlabels_vs_relabeled_gain_comparison.csv` (`compare_label_versions.py`): same accuracy conclusion; 3 of 4 strategies significant on AUC vs 1 of 4, but gains do not differ significantly between label versions | done |
 | 19 | Rules significant in the old study, run on the new data | `relabeled_v18_oldsig` (176 cells, 16 seeds) + `relabeled_v18_oldsig_confirm` (96 cells, 16 seeds); list and confirmation criterion written beforehand in `paper/old_significant_strategies_plan.md`; criterion not met (cluster-quota Holm 0.19) | done |
 | 20 | Split A | `relabeled_v18_splitA`: 112 cells, 16 seeds; nothing significant | done (16 seeds, validation groups unused) |
-| 21 | Extra Random replicates | r2-r4 for the 32 discovery seeds: 96/96 cells; analysis regenerated (item 17); not run for the confirmation seeds (confirmation keeps 2 replicates) | done for discovery, not for confirmation |
+| 21 | Extra Random replicates | r2-r4 for the 32 discovery seeds (96/96 cells) and the 32 confirmation seeds (96/96 cells); analyses regenerated (items 17, 18); the preregistered confirmation result (2 replicates) is kept and reported next to the 5-replicate sensitivity analysis | done |
 | 22 | Do not write the paper | No paper text written; documents are protocol/results notes only | done |
 | 23 | Reproducibility / delivery | Everything committed and pushed to `claude/fervent-allen-2jp1ct` (`git status` clean at the time of writing); no PR created; no secrets committed; feature caches `*.pt` are gitignored and rebuildable (`build_feature_cache.py`, about 2 min) | done |
 
 ## 3. Not done or limited (listed so they are not silently dropped)
 
 - ViT-B/16 fine-tuning has 4 seeds (202, 303, 400, 401), lr 2e-5 fixed, not tuned.
-- Extra Random replicates were not added for the confirmation seeds (430-461) or the secondary studies.
+- Extra Random replicates were not added for the secondary studies (single-shot, batch 5, ImageNet, anchor 4, Split A, old-label control, old-significant rules).
 - Graph strategy (Justin's) was postponed on your instruction.
 - Split A used 16 seeds, and its 20 validation groups were not used for any calibration.
 - Old-significant-rules check used 8 rules x 16 seeds (+16 confirmation seeds for 3 rules).
