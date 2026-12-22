@@ -3,7 +3,7 @@
 import glob, pandas as pd
 from pathlib import Path
 R = Path(__file__).resolve().parent / "results"
-dirs = [R / "relabeled_v18_finetune"] + sorted(R.glob("relabeled_v18_finetune_part*")) + [R / "relabeled_v18_finetune_vit"]
+dirs = [R / "relabeled_v18_finetune"] + sorted(R.glob("relabeled_v18_finetune_part*")) + [R / "relabeled_v18_finetune_vit"] + sorted(R.glob("relabeled_v18_finetune_vit_part*"))
 out = R / "relabeled_v18_finetune_all"; out.mkdir(exist_ok=True)
 for name in ("metrics", "predictions"):
     df = pd.concat([pd.read_csv(d / f"{name}.csv") for d in dirs if (d / f"{name}.csv").exists()], ignore_index=True)
