@@ -1,0 +1,50 @@
+# Justin Classifier2 reproduction (frozen encoder, CPU) and active learning — completion report
+Branch `claude/fervent-allen-2jp1ct`. Upstream: ymeng3/Quantum @ bc19e167586da25ac314b5aa7c116e8d48141723. Seeds: dev 42/79/123 (checks only); discovery 202, 303, 400-429 (32). Confirmation seeds 430-461: NOT used. GPU/end-to-end: NOT run (paused as instructed; Colab file ready).
+All numbers below come from files in this directory (`results/…`) or `code/active_learning_studies/pair_disjoint_not_image_disjoint/results/relabeled_v18_justin_frozen_al/`.
+
+## 1. What is Justin's code and what is changed
+Justin's `train()`, `UnifiedDataset`, `compute_loss`, `BradleyTerryModel` (dropout 0.1), `evaluate.compute_win_rate` are imported unmodified from `upstream/` (byte-identical to the commit; checked in `results/preflight_consistency.json`). Optimizer AdamW 1e-4/wd 1e-4, CosineAnnealingLR per epoch, clip 1.0, batch 16, 30 x 500 (960 updates), 60/25/15 sampling, 70/30 ideal anchoring, bad-vs-trajectory, four outcome losses: executed by his code (source strings verified; proportions measured 59/25/16; B = 0/85/15; per-step loss decomposition asserted equal to his loss).
+Two allowed approximations only: frozen encoder, and K=32 pre-computed augmented views per image (his own training transform; one random view per image draw). The K=32 approximation is NOT yet validated against exact per-draw augmentation (needs the Colab condition D).
+Adapter changes (documented in `frozen_adapter.py`): our Split-B rows/references/bad/trajectory sources instead of his loader; cached features instead of pixels; checkpoint-must-load guard; evaluation on our held-out sets.
+
+## 2. Classifier results (32 discovery seeds; ideal-image accuracy on 56 test images / preference AUC) — `results/discovery_bank_summary.md`
+| condition | accuracy | AUC |
+|---|---|---|
+| A all human pairwise judgments | 0.674 | 0.918 |
+| B no human pairwise (sampler falls back to 85% ideal / 15% bad) | 0.772 | 0.881 |
+| C labels shuffled within type | 0.539 | 0.841 |
+Paired: A-B accuracy -9.8 pts [-11.8,-7.8], AUC +3.7; A-C +13.6 / +7.7 (all Holm-significant). Existing classifiers on the same seeds: SimCLR+logistic regression 0.891, ImageNet ResNet-18+logreg 0.947, fine-tuned SimCLR 0.805, fine-tuned ImageNet 0.940 (A is 13-27 points below them).
+Interpretation limits: B is not "ideal-only"; it differs from A in sampling proportions, so A-B mixes removing pairs with giving ideal anchoring ~3.4x more samples.
+Extra controls (`results/extra_controls_comparison.md`; not Holm-adjusted):
+- B147 (`--samples 147`: ideal-anchor samples ≈ A's) matches ONLY the ideal-anchor sample count — optimizer updates (300 vs 960) and bad-image samples (~22 vs ~75 per epoch) differ, so it does not isolate the contribution of pairwise supervision. Result: accuracy 0.698, AUC 0.875; A - B147 = -2.4 pts accuracy, +4.2 AUC.
+- 100-epoch variant changes the number of epochs AND the CosineAnnealingLR period (T_max = 100) and the updates (3200); it is not just "longer training". Accuracy/AUC: A 0.746/0.936, B 0.766/0.887, C 0.582/0.871; vs 30-epoch A: +7.2 acc, +1.8 AUC. Reported next to, never instead of, the original.
+Convergence (dev seeds, training loss only; `results/dev_convergence_diagnostic_train_loss_only.json`, `…/relabeled_v18_justin_frozen_al_dev/B_groups/convergence_by_budget.csv`): the original recipe is NOT fully converged for a frozen head (loss plateaus ~0.33-0.34; ideal and pairwise loss still fall with more epochs; bad-image loss ~0.44 does not move). Same plateau at every annotation budget (first-5-epoch 0.45 -> last-5 0.33-0.34 for budgets 10-60). The original recipe's results are kept as the primary results.
+
+## 3. Leakage / fairness audit — `results/leakage_audit_all_seeds.md/.json` (35 seeds, path AND SHA-256, every training source x every test source)
+- Training sources actually used in the Justin runs (human pairs after filter, 88 references, trajectory after filter, bad after filter) vs held-out ideal test images and held-out test-pair images: path overlap 0, SHA-256 overlap 0 in all 35 seeds.
+- Found and removed (for Justin runs, identically for all strategies; the splits themselves are unchanged): (a) human pairwise training images with a byte-identical copy in the held-out test pairs — 13/35 seeds, 1 image = one group of 4 judgments (the earlier path-only Split-B rule missed it); (b) Justin's trajectory list overlaps the held-out test pairs in all seeds (up to 68 images by path) and the held-out ideal test images by content (up to 18); (c) the bad-image anchors overlap held-out test-pair images in 13/35 seeds (up to 2 images; path and SHA).
+- Consequence for EARLIER (frozen-head, non-Justin) studies, not re-run: they used the same Split B and bad anchors, so (a) and (c) apply to them too (≤4 training judgments / ≤2 bad images per affected seed). Effect not quantified.
+- Held-out ideal test vs held-out test pairs: no overlap. Ideal references vs both test sources: no overlap.
+- Same splits for all strategies: one Context per seed shared by all strategies; manifests saved per seed (`manifest_seed*.json`: initial, pool, test groups, references, bad, trajectory digest, audit); `al_preflight.py cells` checked for all 32 seeds x 9 strategies x 2 modes that initial/pool sizes equal the manifest, selected judgments are unique, in the pool, exactly the budget, nested in sequential mode, n_training_judgments = initial + budget, 960 updates: problems: none.
+- SimCLR pretraining data: UNKNOWN. Justin's script (`Classifier1/classification.py`) trains SimCLR (no labels) on every 3rd frame of his local `Trajectories` folders (5 folders); our test images are trajectory frames, and the shipped checkpoint is from a GitHub release whose file list is not available. Whether any held-out image was in the pretraining set cannot be confirmed. It would affect all strategies and all classifiers using this encoder equally.
+
+## 4. Active-learning pre-flight (dev seeds 42/79/123) — `results/preflight_*.json`, `…_dev/`
+1. Leakage audit: pass (above). 2. Feature consistency: the features used by the acquisition rules (bank clean features) equal a fresh recomputation with the framework encoder and with Justin's encoder, max abs diff 0.0; encoder weights identical. 3. Upstream consistency: vendored files identical to the commit; training function is Justin's; recipe constants present in his source; dropout 0.1. 4. Convergence at budgets 10-60: see §2 (plateau, not converged, unchanged across budgets). 5. Candidate-label masking: permuting and flipping the hidden outcomes of ALL pool judgments (in the candidate info and in the experiment tables) left the selections of Uncertainty, Core-set, Cluster-Margin and Fisher unchanged: 72/72 checks (3 seeds x 2 perturbations x 4 strategies x budgets 10/30/60), selections deterministic; positive control: flipping the REVEALED labels changed the selections of Uncertainty, Fisher and Cluster-Margin (not of Core-set, which uses features only). Random does not read outcomes. 6. Budgets/initial/selected judgments: pass (§3). 7. Metrics: every cell asserts that the adapter's ideal accuracy and preference AUC equal the original evaluators (`frozen.evaluate_model`, `endpoint.evaluate_full`): never violated in 640 cells. 8. Cost: one head fit 5 s alone, 11 s with 5 jobs on 4 cores; one seed (9 strategies, both modes, ~66 fits + selections) 16.2 min mean (max 18.2) with 4 processes in parallel; peak RSS 0.88 GB per process; whole formal run ≈ 2.2 h wall.
+
+## 5. Active learning, 32 discovery seeds, from-scratch fit at every step (no warm start), budgets 10/20/30/40/50/60 judgments, Random = mean of 5 replicates — `…/relabeled_v18_justin_frozen_al/B_groups/analysis_{sequential,single}/`
+Budget-averaged difference to Random = difference of the arithmetic MEAN of the six checkpoint values (called AUBC in the script/old tables; it is not a trapezoidal integral). Points; bootstrap 95% CI; Holm over the four strategies (`aubc_and_labels_saved.csv`):
+| endpoint | strategy | sequential | Holm p | single-shot | Holm p |
+|---|---|---|---|---|---|
+| ideal accuracy | Uncertainty | -3.7 [-4.9,-2.6] | <0.001 | -4.3 [-5.5,-3.2] | <0.001 |
+| | Core-set | -1.2 [-1.9,-0.4] | 0.017 | -1.2 [-2.4,-0.2] | 0.078 |
+| | Cluster-Margin | -2.3 [-3.6,-1.2] | 0.0015 | -4.2 [-5.2,-3.2] | <0.001 |
+| | Fisher D-opt | +0.4 [-0.6,+1.5] | 0.43 | +0.5 [-0.5,+1.6] | 0.32 |
+| preference AUC | Uncertainty | -0.6 [-1.3,+0.1] | 0.39 | -0.4 [-1.1,+0.2] | 0.46 |
+| | Core-set | +0.4 [-0.1,+1.0] | 0.39 | +0.5 [-0.1,+1.0] | 0.37 |
+| | Cluster-Margin | +0.5 [+0.1,+0.9] | 0.088 | +0.3 [-0.2,+0.7] | 0.46 |
+| | Fisher D-opt | +0.1 [-0.2,+0.5] | 0.49 | +0.4 [0.0,+0.7] | 0.21 |
+Level: ideal accuracy of the initial-only model 0.641; Random 0.648 (10 judgments) -> 0.664 (60) sequential, 0.641 -> 0.670 single-shot; i.e. labels move this classifier's accuracy by only ~2-3 points, so there is little room for any strategy to help accuracy. No strategy improves ideal accuracy or preference AUC significantly; three strategies are significantly WORSE than Random on ideal accuracy (Uncertainty and Cluster-Margin in both modes, Core-set in sequential). Random replicate 1 vs 0 differences are within noise (all p ≥ 0.11). I give no causal explanation for why Uncertainty/Cluster-Margin lower accuracy; it was not tested.
+"Labels saved" is mostly undefined here (Random's own curve rises little).
+
+## 6. Remaining issues
+1. Original recipe not fully converged with a frozen head (evidence above); no modified recipe is used for the AL results. 2. K=32 augmentation-bank approximation not yet checked against exact augmentation (Colab condition D). 3. End-to-end experiments (A/B/C/D on GPU) not run. 4. SimCLR pretraining/test overlap unknown. 5. Earlier non-Justin studies share small leaks (a),(c); not re-run. 6. B vs A confounded by sampling proportions; B147 does not isolate pairwise supervision. 7. Confirmation seeds untouched. 8. Acquisition uses candidate images from the whole pool for trajectory anchoring (images only, never outcomes), identical for all strategies.
