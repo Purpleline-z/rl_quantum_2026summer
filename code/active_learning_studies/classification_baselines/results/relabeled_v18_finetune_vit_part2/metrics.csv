@@ -1,0 +1,2 @@
+seed,extractor,head,n_reference,n_test,n_correct,accuracy,recall[(1 x 1)],recall[c(6 x 2)],recall[(√13 x √13)],recall[HTR],HTR_precision,HTR_recall,macro_f1,balanced_accuracy,selected_epoch,utility_accuracy
+416,finetune_imagenet_vit_b_16,finetune_ce,88,56,55,0.9821428571428571,1.0,1.0,0.9285714285714286,1.0,1.0,1.0,0.9831649831649831,0.9821428571428572,30,

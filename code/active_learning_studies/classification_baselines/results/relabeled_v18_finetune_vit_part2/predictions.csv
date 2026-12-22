@@ -1,0 +1,57 @@
+seed,extractor,head,image,truth,prediction
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/1x1_16.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/1x1_25.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/1x1_22.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_39.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/1x1_15.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/1x1_20.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_38.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_42.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/1x1_23.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_48.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_45.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/1x1_17.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_34.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_31.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_29.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_1x1/ideal_1x1_47.bmp,(1 x 1),(1 x 1)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_14.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/ideal_c6x2_33.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_3.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_24.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_5.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_20.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_6.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/ideal_c6x2_37.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_11.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/ideal_c6x2_27.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_4.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_15.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_1.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/c6x2_16.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/ideal_c6x2_32.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_c6x2/ideal_c6x2_36.bmp,c(6 x 2),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_21.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_10.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_18.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_38.bmp,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_26.bmp,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_6.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_25.bmp,(√13 x √13),c(6 x 2)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_23.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_24.bmp,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_29.bmp,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_3.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_15.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_16.png,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_RT13/RT13_33.bmp,(√13 x √13),(√13 x √13)
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_13.png,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_24.bmp,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_29.bmp,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_4.png,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_21.bmp,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_25.bmp,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_31.bmp,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_20.bmp,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_3.png,HTR,HTR
+416,finetune_imagenet_vit_b_16,finetune_ce,original data/STO_ideal_HTR/HTR_10.png,HTR,HTR
