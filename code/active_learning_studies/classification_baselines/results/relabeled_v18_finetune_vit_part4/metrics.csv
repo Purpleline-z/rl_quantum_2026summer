@@ -1,2 +1,4 @@
 seed,extractor,head,n_reference,n_test,n_correct,accuracy,recall[(1 x 1)],recall[c(6 x 2)],recall[(√13 x √13)],recall[HTR],HTR_precision,HTR_recall,macro_f1,balanced_accuracy,selected_epoch,utility_accuracy
 427,finetune_imagenet_vit_b_16,finetune_ce,88,56,53,0.9464285714285714,1.0,1.0,0.7857142857142857,1.0,0.8333333333333334,1.0,0.9396969696969697,0.9464285714285714,30,
+428,finetune_imagenet_vit_b_16,finetune_ce,88,56,50,0.8928571428571429,0.9375,0.9375,0.7142857142857143,1.0,1.0,1.0,0.9002688172043012,0.8973214285714286,30,
+429,finetune_imagenet_vit_b_16,finetune_ce,88,56,54,0.9642857142857143,0.9375,0.9375,1.0,1.0,1.0,1.0,0.9676897942157954,0.96875,30,
