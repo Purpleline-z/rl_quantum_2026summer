@@ -1,0 +1,2557 @@
+{
+ "42": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 8
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 205,
+   "human_pairwise_used": 203,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1046,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "79": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 10
+  },
+  "trajectory_raw x pair_test": {
+   "path": 67,
+   "sha256": 67
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 213,
+   "human_pairwise_used": 211,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1043,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 67
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "123": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 11
+  },
+  "trajectory_raw x pair_test": {
+   "path": 68,
+   "sha256": 68
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 207,
+   "human_pairwise_used": 207,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1045,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 68
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "202": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 15
+  },
+  "trajectory_raw x pair_test": {
+   "path": 63,
+   "sha256": 63
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 206,
+   "human_pairwise_used": 204,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1044,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 63
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "303": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 14
+  },
+  "trajectory_raw x pair_test": {
+   "path": 68,
+   "sha256": 68
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 204,
+   "human_pairwise_used": 204,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1042,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 68
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "400": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 10
+  },
+  "trajectory_raw x pair_test": {
+   "path": 67,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 208,
+   "human_pairwise_used": 208,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1046,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 67
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "401": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 14
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 210,
+   "human_pairwise_used": 210,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1044,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "402": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 14
+  },
+  "trajectory_raw x pair_test": {
+   "path": 67,
+   "sha256": 67
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 208,
+   "human_pairwise_used": 206,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1040,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 67
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "403": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 13
+  },
+  "trajectory_raw x pair_test": {
+   "path": 62,
+   "sha256": 62
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 209,
+   "human_pairwise_used": 209,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1049,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 62
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "404": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 14
+  },
+  "trajectory_raw x pair_test": {
+   "path": 67,
+   "sha256": 67
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 202,
+   "human_pairwise_used": 200,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1041,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 67
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "405": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 11
+  },
+  "trajectory_raw x pair_test": {
+   "path": 68,
+   "sha256": 68
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 205,
+   "human_pairwise_used": 205,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1045,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 68
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "406": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 13
+  },
+  "trajectory_raw x pair_test": {
+   "path": 64,
+   "sha256": 64
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 208,
+   "human_pairwise_used": 208,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1047,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 64
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "407": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 11
+  },
+  "trajectory_raw x pair_test": {
+   "path": 67,
+   "sha256": 67
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 206,
+   "human_pairwise_used": 206,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1045,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 67
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "408": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 14
+  },
+  "trajectory_raw x pair_test": {
+   "path": 68,
+   "sha256": 68
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 202,
+   "human_pairwise_used": 202,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1040,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 68
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "409": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 17
+  },
+  "trajectory_raw x pair_test": {
+   "path": 65,
+   "sha256": 65
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 211,
+   "human_pairwise_used": 209,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1039,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 65
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "410": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 15
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 206,
+   "human_pairwise_used": 206,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1042,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "411": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 16
+  },
+  "trajectory_raw x pair_test": {
+   "path": 68,
+   "sha256": 67
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 211,
+   "human_pairwise_used": 211,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1039,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 68
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "412": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 14
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 209,
+   "human_pairwise_used": 207,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1042,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "413": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 12
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 202,
+   "human_pairwise_used": 202,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1046,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "414": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 13
+  },
+  "trajectory_raw x pair_test": {
+   "path": 67,
+   "sha256": 67
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 207,
+   "human_pairwise_used": 205,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1041,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 67
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "415": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 15
+  },
+  "trajectory_raw x pair_test": {
+   "path": 64,
+   "sha256": 64
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 210,
+   "human_pairwise_used": 208,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1043,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 64
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "416": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 11
+  },
+  "trajectory_raw x pair_test": {
+   "path": 65,
+   "sha256": 65
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 207,
+   "human_pairwise_used": 205,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1045,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 65
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "417": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 12
+  },
+  "trajectory_raw x pair_test": {
+   "path": 65,
+   "sha256": 65
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 207,
+   "human_pairwise_used": 205,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1045,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 65
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "418": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 15
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 204,
+   "human_pairwise_used": 204,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1043,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "419": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 12
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 206,
+   "human_pairwise_used": 204,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1043,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "420": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 1
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 12
+  },
+  "trajectory_raw x pair_test": {
+   "path": 65,
+   "sha256": 65
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 210,
+   "human_pairwise_used": 208,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1045,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 65
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "421": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 9
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 202,
+   "human_pairwise_used": 202,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1049,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "422": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 12
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 199,
+   "human_pairwise_used": 199,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1046,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "423": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 16
+  },
+  "trajectory_raw x pair_test": {
+   "path": 65,
+   "sha256": 65
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 208,
+   "human_pairwise_used": 208,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1043,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 65
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "424": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 9
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 2,
+   "sha256": 2
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 207,
+   "human_pairwise_used": 207,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1049,
+   "bad_raw": 18,
+   "bad_used": 16,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "425": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 13
+  },
+  "trajectory_raw x pair_test": {
+   "path": 64,
+   "sha256": 64
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 212,
+   "human_pairwise_used": 212,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1046,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 64
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "426": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 18
+  },
+  "trajectory_raw x pair_test": {
+   "path": 65,
+   "sha256": 65
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 204,
+   "human_pairwise_used": 204,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1041,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 65
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "427": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 10
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 1,
+   "sha256": 1
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 201,
+   "human_pairwise_used": 201,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1048,
+   "bad_raw": 18,
+   "bad_used": 17,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "428": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 16
+  },
+  "trajectory_raw x pair_test": {
+   "path": 67,
+   "sha256": 67
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 201,
+   "human_pairwise_used": 201,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1041,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 67
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ },
+ "429": {
+  "human_pairwise_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "human_pairwise_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "ideal_references x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_raw x ideal_test": {
+   "path": 0,
+   "sha256": 12
+  },
+  "trajectory_raw x pair_test": {
+   "path": 66,
+   "sha256": 66
+  },
+  "trajectory_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "trajectory_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_raw x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x ideal_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "bad_used x pair_test": {
+   "path": 0,
+   "sha256": 0
+  },
+  "_sizes": {
+   "human_pairwise_raw": 204,
+   "human_pairwise_used": 204,
+   "ideal_references": 88,
+   "trajectory_raw": 1124,
+   "trajectory_used": 1045,
+   "bad_raw": 18,
+   "bad_used": 18,
+   "ideal_test": 56,
+   "pair_test": 66
+  },
+  "_ideal_test_x_pair_test": {
+   "path": 0,
+   "sha256": 0
+  }
+ }
+}

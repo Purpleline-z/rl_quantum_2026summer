@@ -84,12 +84,16 @@ class PixelSource:
 # ---------------------------------------------------------------------------------------------- per-seed data
 class SeedData:
     """Split-B data of one seed, built from the SAME Experiment/split code as every earlier study (same seed-specific manifests)."""
-    def __init__(self, seed: int, scratch: Path):
+    def __init__(self, seed: int, scratch: Path, exp=None, split=None):
+        """``exp``/``split`` (initial_groups, pool_groups, test_groups) let the active-learning wrapper reuse the Context's own experiment and split."""
         self.seed = seed
-        self.exp = exp = harness.make_experiment(seed, str(DATA), scratch)
-        initial, candidates = exp.load_and_split()
-        self.initial, self.pool, validation, self.test = endpoint.split_classifier2_style(exp, initial, candidates)
-        assert validation == []
+        if exp is None:
+            exp = harness.make_experiment(seed, str(DATA), scratch)
+            initial, candidates = exp.load_and_split()
+            self.initial, self.pool, validation, self.test = endpoint.split_classifier2_style(exp, initial, candidates)
+            assert validation == []
+        else: self.initial, self.pool, self.test = split
+        self.exp = exp
         assert sum(len(v) for v in exp.references.values()) == 88 and sum(len(v) for v in exp.test_images.values()) == 56, "unexpected ideal split"
         train_rows = exp.rows_for(self.initial + self.pool)           # all allowed training judgments (initial + pool groups)
         self.test_rows = exp.rows_for(self.test)
