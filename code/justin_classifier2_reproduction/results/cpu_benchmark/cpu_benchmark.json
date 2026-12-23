@@ -1,0 +1,52 @@
+{
+ "hardware": {
+  "cpu_count": 4,
+  "torch_threads_default": 4,
+  "interop_threads": 4,
+  "torch": "2.16.0+cpu",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "mem_total_gb": 16.473144
+ },
+ "data_loading_seconds_per_batch_16_pairs(32_images)": 0.09651635533333429,
+ "compute_seconds_per_update_by_threads": {
+  "end_to_end": {
+   "1": 5.122376081250003,
+   "2": 2.664956261499995,
+   "4": 1.6463342614999945
+  },
+  "frozen_pixels": {
+   "1": 1.5608302457499974,
+   "2": 0.8711483742499908,
+   "4": 0.7564708482500109
+  }
+ },
+ "real_run_A_end_to_end": {
+  "epochs": 3,
+  "updates": 96,
+  "train_seconds": 155.19744324684143,
+  "seconds_per_epoch": 51.73248108228048,
+  "seconds_per_update": 1.616640033821265,
+  "eval_seconds": 6.2880584341585575,
+  "cpu_utilisation_cores": 3.9381863596416316,
+  "peak_rss_gb": 2.019712,
+  "estimate_30_epochs_minutes (960 updates; training only, +eval)": 25.86624054114024,
+  "estimate_per_seed_3_conditions_hours": 1.298552075752144,
+  "estimate_32_seeds_A_B_C_hours": 41.55366642406861,
+  "estimate_32_seeds_A_only_hours": 13.851222141356203
+ },
+ "real_run_D_frozen_pixels": {
+  "epochs": 3,
+  "updates": 96,
+  "train_seconds": 73.73968315124512,
+  "seconds_per_epoch": 24.57989438374837,
+  "seconds_per_update": 0.7681216994921366,
+  "eval_seconds": 8.909387961754874,
+  "cpu_utilisation_cores": 3.9117197041207596,
+  "peak_rss_gb": 2.019712,
+  "estimate_30_epochs_minutes (960 updates; training only, +eval)": 12.289947191874186,
+  "estimate_per_seed_3_conditions_hours": 0.6219218495618384,
+  "estimate_32_seeds_A_B_C_hours": 19.901499185978828,
+  "estimate_32_seeds_A_only_hours": 6.633833061992942
+ }
+}

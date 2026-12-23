@@ -161,7 +161,7 @@ def per_sample_loss(r1, r2, type_idx, winner):
 
 
 def train_justin_frozen(rows: pd.DataFrame, data: SeedData, bank, seed: int, workdir: Path, epochs=30, samples_per_epoch=500, batch_size=16, lr=1e-4,
-                        use_views=True, mode="frozen_bank") -> tuple[torch.nn.Module, dict]:
+                        use_views=True, mode="frozen_bank", diag_n=0, diag_seed=987654) -> tuple[torch.nn.Module, dict]:
     """Justin's train() on (rows, our ideal references, bad, trajectory) with cached frozen features.  ``rows`` empty => condition B."""
     train_df = justin_frame(rows) if len(rows) else pd.DataFrame(columns=["Image1_Path", "Image2_Path", "Reconstruction_Type", "Winner"])
     workdir.mkdir(parents=True, exist_ok=True)
@@ -193,13 +193,28 @@ def train_justin_frozen(rows: pd.DataFrame, data: SeedData, bank, seed: int, wor
     FrozenModel = Model
 
     orig_compute = U.compute_loss
+    SRC = ("pairwise", "ideal", "bad"); diag = {"set": None, "epochs": [], "grad_norm": []}; counter = {"n": 0}
+    nb_epoch = math.ceil(samples_per_epoch / batch_size)
+
+    def diag_eval(model):
+        """Per-source mean loss of the CURRENT model (eval mode, dropout off) on the fixed training-only diagnostic samples."""
+        ds_ = diag["set"]; was = model.training; model.eval()
+        with torch.no_grad(): r1, r2 = model(ds_["image1"]), model(ds_["image2"])
+        model.train(was)
+        l = per_sample_loss(r1, r2, ds_["reconstruction_type"], ds_["winner"]) * ds_["weight"]
+        return {s: (float(l[ds_["src"] == i].mean()) if (ds_["src"] == i).any() else None) for i, s in enumerate(SRC)}
+
     def compute(model, batch, device):
+        if diag["set"] is not None and counter["n"] % nb_epoch == 0: diag["epochs"].append({"epoch": counter["n"] // nb_epoch, **diag_eval(model)})
+        counter["n"] += 1
         state["fwd"].clear(); loss = orig_compute(model, batch, device)
         r1, r2 = state["fwd"][0], state["fwd"][1]; w = batch["winner"]; typ = batch["reconstruction_type"]
         l = per_sample_loss(r1, r2, typ, w) * batch["weight"].float()
         assert abs(float(l.sum()) / len(w) - float(loss)) < 1e-3, "diagnostic loss decomposition disagrees with Justin's compute_loss"
-        log["steps"].append({"loss": float(loss), **{f"n_{s}": sum(1 for x in batch["type"] if x == s) for s in ("pairwise", "ideal", "bad")},
-                             **{f"sum_{s}": float(sum(l[i] for i, x in enumerate(batch["type"]) if x == s)) for s in ("pairwise", "ideal", "bad")}})
+        st = np.array(batch["type"]); rec_ = {"loss": float(loss)}
+        for sname in SRC:
+            m_ = torch.from_numpy(st == sname); rec_[f"n_{sname}"] = int(m_.sum()); rec_[f"sum_{sname}"] = float(l[m_].sum())
+        log["steps"].append(rec_)
         return loss
 
     def load_image(self, path):
@@ -215,13 +230,29 @@ def train_justin_frozen(rows: pd.DataFrame, data: SeedData, bank, seed: int, wor
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     if use_bank: bank.rng = random.Random(seed + 17)
     if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
-    buf = io.StringIO(); t0 = time.time()
+    buf = io.StringIO(); t0 = time.time(); orig_clip = torch.nn.utils.clip_grad_norm_
+    def clip(params, max_norm, *a, **k):
+        n = orig_clip(params, max_norm, *a, **k); diag["grad_norm"].append(float(n)); return n          # records the pre-clipping norm; returns it unchanged
     try:
         with contextlib.redirect_stdout(buf):
+            if diag_n:
+                # fixed training-only diagnostic samples: Justin's own sampler, fixed RNG, drawn once per run BEFORE training; global RNG states restored/reseeded below
+                ds0 = U.UnifiedDataset(train_df, data.ideal, data.bad, data.traj, transform=None, samples_per_epoch=diag_n)
+                st_py = random.getstate(); random.seed(diag_seed); torch.manual_seed(diag_seed)
+                if use_bank: bank.rng = random.Random(diag_seed + 1)
+                smp = [ds0[0] for _ in range(diag_n)]; random.setstate(st_py)
+                diag["set"] = {"image1": torch.stack([x["image1"] for x in smp]), "image2": torch.stack([x["image2"] for x in smp]),
+                               "reconstruction_type": torch.tensor([x["reconstruction_type"] for x in smp]), "winner": torch.tensor([x["winner"] for x in smp]),
+                               "weight": torch.tensor([x["weight"] for x in smp]).float(), "src": torch.tensor([SRC.index(x["type"]) for x in smp])}
+                random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+                if use_bank: bank.rng = random.Random(seed + 17)
+            torch.nn.utils.clip_grad_norm_ = clip
             model = U.train(epochs=epochs, batch_size=batch_size, lr=lr, samples_per_epoch=samples_per_epoch)
     finally:
+        torch.nn.utils.clip_grad_norm_ = orig_clip
         for k, v in saved.items(): setattr(U, k, v)
         U.UnifiedDataset._load_image = saved_load
+    if diag["set"] is not None: diag["epochs"].append({"epoch": epochs, **diag_eval(model)})
     text = buf.getvalue()
     enc_change = None
     if mode != "frozen_bank":
@@ -238,6 +269,8 @@ def train_justin_frozen(rows: pd.DataFrame, data: SeedData, bank, seed: int, wor
     info = {"mode": mode, "encoder_max_abs_change_vs_checkpoint": enc_change, "device": str(next(model.parameters()).device), "epochs": epochs_log, "optimizer_updates": len(steps), "samples_by_source": tot, "source_proportions": {s: tot[s] / max(1, sum(tot.values())) for s in tot},
             "train_seconds": time.time() - t0, "justin_stdout_head": text.splitlines()[:14],
             "valid_pairwise_entries": len(rows)}
+    if diag["set"] is not None:
+        info["diagnostic"] = {"n": diag_n, "per_epoch": diag["epochs"], "grad_norm": diag["grad_norm"], "source_counts": {s: int((diag["set"]["src"] == i).sum()) for i, s in enumerate(SRC)}}
     return model.eval(), info
 
 
