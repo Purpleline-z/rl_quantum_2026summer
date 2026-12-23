@@ -28,6 +28,7 @@ jus.BUDGETS = (10, 20, 30, 40, 50, 60)        # as relabeled_main_study.py (the 
 MAIN = ("uncertainty", "core_set", "cluster_margin_pairwise", "fisher_dopt")
 RANDOMS = ["random"] + [f"random_r{r}" for r in range(1, 5)]            # five Random replicates
 jus.strategy_names = lambda: RANDOMS + list(MAIN)
+EPOCHS = int(os.environ.get("JR_EPOCHS", 30))   # 30 = Justin original; the convergence-adjusted recipe changes only this number (and with it the cosine period)
 BANK = A.Bank(os.environ.get("JR_BANK", str(HERE / "results" / "feature_bank_K32.pt")))
 CACHE = {p: BANK.clean[i] for p, i in BANK.index.items()}               # clean features, keys = resolved paths (same keys as resolved_img1/2)
 
@@ -46,7 +47,7 @@ jus.Context.__init__ = _init
 
 def _fit(self, judgments, head_seed=None):
     rows = jus.rows_of(self.exp, judgments); work = Path(tempfile.mkdtemp(prefix="jal_"))
-    try: mj, info = A.train_justin_frozen(rows.reset_index(drop=True) if len(rows) else rows, self.jdata, BANK, self.seed if head_seed is None else head_seed, work)
+    try: mj, info = A.train_justin_frozen(rows.reset_index(drop=True) if len(rows) else rows, self.jdata, BANK, self.seed if head_seed is None else head_seed, work, epochs=EPOCHS)
     finally: shutil.rmtree(work, ignore_errors=True)
     model = copy.deepcopy(self.features.base_model); model.reward_head = copy.deepcopy(mj.reward_head); model.eval()
     model.justin_model, model.justin_info = mj, {**info, "n_training_judgments": int(len(rows))}
@@ -77,7 +78,7 @@ def main() -> None:
     names = jus.strategy_names(); mode = os.environ.get("JU_MODE", "both")
     if os.environ.get("JU_ONLY"): names = [n for n in names if jus.family_of(n) in set(os.environ["JU_ONLY"].split(",")) or n in os.environ["JU_ONLY"].split(",")]
     config = {"upstream_commit": A.UPSTREAM_COMMIT, "budgets": list(jus.BUDGETS), "round": jus.ROUND, "strategies": names, "recipe": "Justin train_unified.train() unmodified; frozen encoder; K=32 augmented-view bank",
-              "fit": "from scratch at every fit (fresh head init, seed = study seed; no warm start)", "epochs": 30, "samples_per_epoch": 500, "batch_size": 16, "lr": 1e-4, "weight_decay": 1e-4,
+              "fit": "from scratch at every fit (fresh head init, seed = study seed; no warm start)", "epochs": EPOCHS, "samples_per_epoch": 500, "batch_size": 16, "lr": 1e-4, "weight_decay": 1e-4,
               "acquisition_features": "clean (eval-transform) features of the frozen encoder = bank['clean']", "bank_checkpoint_sha256": BANK.meta["checkpoint_sha256"]}
     (run_dir / "config.json").write_text(json.dumps(config, indent=1))
     with tempfile.TemporaryDirectory() as scratch:

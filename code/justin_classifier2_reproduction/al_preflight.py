@@ -73,7 +73,7 @@ def masking():
     print(json.dumps(res, indent=0)); print("MASKING TEST:", "PASS" if not bad else f"FAIL {bad}"); return res
 
 def cells(d):
-    d = Path(d); problems = []; rows = []
+    d = Path(d); problems = []; rows = []; updates = 32 * json.load(open(d / "config.json"))["epochs"] if (d / "config.json").exists() else 960
     for seed in sorted({int(f.name.split("_")[0][4:]) for f in (d / "single").glob("seed*_*.json")}):
         man = json.load(open(d / f"manifest_seed{seed}.json")); init = [tuple(x) for x in man["initial"]]; npool = len(man["pool"])
         for kind in ("single", "sequential"):
@@ -84,7 +84,7 @@ def cells(d):
                 if c["initial_judgments"] != len(init) or c["pool_judgments"] != npool: problems.append((f.name, "initial/pool size differs from manifest"))
                 last = None
                 for b, m in c["checkpoints"].items():
-                    sel = m["selected"]; ok = len(sel) == int(b) and len(set(sel)) == int(b) and all(0 <= x < npool for x in sel) and m["n_revealed"] == int(b) and m["train"]["n_training_judgments"] == len(init) + int(b) and m["train"]["optimizer_updates"] == 960
+                    sel = m["selected"]; ok = len(sel) == int(b) and len(set(sel)) == int(b) and all(0 <= x < npool for x in sel) and m["n_revealed"] == int(b) and m["train"]["n_training_judgments"] == len(init) + int(b) and m["train"]["optimizer_updates"] == updates
                     if not ok: problems.append((f.name, b, "budget/selection/updates"))
                     if kind == "sequential" and last is not None and not set(last) <= set(sel): problems.append((f.name, b, "not nested"))
                     last = sel

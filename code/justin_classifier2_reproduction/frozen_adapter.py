@@ -58,7 +58,9 @@ class Bank:
         assert self.meta["checkpoint_sha256"] == sha256(CKPT), "feature bank was built with a different encoder checkpoint"
         assert self.meta["upstream_commit"] == UPSTREAM_COMMIT
         self.rng = random.Random(0)
-    def i(self, path) -> int: return self.index[str(Path(path).resolve())]
+    def i(self, path) -> int:
+        k = str(path); j = self.index.get(k)          # fast path: paths are already resolved strings; fall back to resolving (no change in result)
+        return j if j is not None else self.index[str(Path(path).resolve())]
     def view(self, path): return self.views[self.i(path), self.rng.randrange(self.K)]
     def clean_of(self, paths): return self.clean[[self.i(p) for p in paths]]
     kind = "bank"
