@@ -1,0 +1,29 @@
+{
+ "upstream_commit": "bc19e167586da25ac314b5aa7c116e8d48141723",
+ "budgets": [
+  10,
+  20,
+  30,
+  40,
+  50,
+  60
+ ],
+ "round": 10,
+ "strategies": [
+  "random",
+  "random_r1",
+  "random_r2",
+  "random_r3",
+  "random_r4",
+  "fisher_dopt"
+ ],
+ "recipe": "Justin train_unified.train() unmodified; frozen encoder; K=32 augmented-view bank",
+ "fit": "from scratch at every fit (fresh head init, seed = study seed; no warm start)",
+ "epochs": 300,
+ "samples_per_epoch": 500,
+ "batch_size": 16,
+ "lr": 0.0001,
+ "weight_decay": 0.0001,
+ "acquisition_features": "clean (eval-transform) features of the frozen encoder = bank['clean']",
+ "bank_checkpoint_sha256": "076f620d30efc3abb702e16e3590f0776d571ec42ce94309714a123cf80ac25b"
+}
