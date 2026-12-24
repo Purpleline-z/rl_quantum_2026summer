@@ -1,0 +1,42 @@
+classifier 30 epochs cond A: n=32 acc=0.6741 auc=0.9179
+classifier 30 epochs cond B: n=32 acc=0.7718 auc=0.8810
+classifier 30 epochs cond C: n=32 acc=0.5385 auc=0.8408
+classifier 100 epochs cond A: n=32 acc=0.7461 auc=0.9361
+classifier 100 epochs cond B: n=32 acc=0.7662 auc=0.8866
+classifier 100 epochs cond C: n=32 acc=0.5820 auc=0.8706
+classifier 300 epochs cond A: n=32 acc=0.7427 auc=0.9437
+classifier 300 epochs cond B: n=32 acc=0.7891 auc=0.8708
+classifier 300 epochs cond C: n=32 acc=0.6501 auc=0.8582
+classifier B147 (30ep,147 samples) epochs cond B: n=32 acc=0.6981 auc=0.8755
+AL 30ep sequential ideal_accuracy uncertainty: seeds=32 budget-avg diff vs Random = -3.69
+AL 30ep sequential ideal_accuracy core_set: seeds=32 budget-avg diff vs Random = -1.15
+AL 30ep sequential ideal_accuracy cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = -2.34
+AL 30ep sequential ideal_accuracy fisher_dopt: seeds=32 budget-avg diff vs Random = +0.42
+AL 30ep sequential test_decisive_auc uncertainty: seeds=32 budget-avg diff vs Random = -0.58
+AL 30ep sequential test_decisive_auc core_set: seeds=32 budget-avg diff vs Random = +0.42
+AL 30ep sequential test_decisive_auc cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = +0.50
+AL 30ep sequential test_decisive_auc fisher_dopt: seeds=32 budget-avg diff vs Random = +0.13
+AL 30ep single ideal_accuracy uncertainty: seeds=32 budget-avg diff vs Random = -4.33
+AL 30ep single ideal_accuracy core_set: seeds=32 budget-avg diff vs Random = -1.23
+AL 30ep single ideal_accuracy cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = -4.19
+AL 30ep single ideal_accuracy fisher_dopt: seeds=32 budget-avg diff vs Random = +0.54
+AL 30ep single test_decisive_auc uncertainty: seeds=32 budget-avg diff vs Random = -0.43
+AL 30ep single test_decisive_auc core_set: seeds=32 budget-avg diff vs Random = +0.46
+AL 30ep single test_decisive_auc cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = +0.27
+AL 30ep single test_decisive_auc fisher_dopt: seeds=32 budget-avg diff vs Random = +0.35
+AL 300ep sequential ideal_accuracy uncertainty: seeds=32 budget-avg diff vs Random = -2.33
+AL 300ep sequential ideal_accuracy core_set: seeds=32 budget-avg diff vs Random = +0.03
+AL 300ep sequential ideal_accuracy cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = -1.50
+AL 300ep sequential ideal_accuracy fisher_dopt: seeds=32 budget-avg diff vs Random = +0.04
+AL 300ep sequential test_decisive_auc uncertainty: seeds=32 budget-avg diff vs Random = -1.35
+AL 300ep sequential test_decisive_auc core_set: seeds=32 budget-avg diff vs Random = +0.36
+AL 300ep sequential test_decisive_auc cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = -0.40
+AL 300ep sequential test_decisive_auc fisher_dopt: seeds=32 budget-avg diff vs Random = +0.22
+AL 300ep single ideal_accuracy uncertainty: seeds=32 budget-avg diff vs Random = -3.06
+AL 300ep single ideal_accuracy core_set: seeds=32 budget-avg diff vs Random = -0.07
+AL 300ep single ideal_accuracy cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = -2.94
+AL 300ep single ideal_accuracy fisher_dopt: seeds=32 budget-avg diff vs Random = +0.52
+AL 300ep single test_decisive_auc uncertainty: seeds=32 budget-avg diff vs Random = -2.03
+AL 300ep single test_decisive_auc core_set: seeds=32 budget-avg diff vs Random = +0.08
+AL 300ep single test_decisive_auc cluster_margin_pairwise: seeds=32 budget-avg diff vs Random = -0.79
+AL 300ep single test_decisive_auc fisher_dopt: seeds=32 budget-avg diff vs Random = +0.40
