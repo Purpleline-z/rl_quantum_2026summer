@@ -9,7 +9,7 @@ Justin Meng (first author of the Classifier2 work) published a reward-model clas
 - Upstream commit used: `bc19e167586da25ac314b5aa7c116e8d48141723` (2026-08-06). The two upstream files used are vendored byte-identically in `upstream/` (`train_unified.py` SHA-256 `88b0082169332f94aa83d7851338825933d766c25afa2179b6af4460e532d831`, `evaluate.py` SHA-256 `cd69d22e04b9ca8e82f2d38354df6434166e0d0e7dc9b0652a21ba811e4f7d61`; see `UPSTREAM.md`). `al_preflight.py consistency` re-checks this against the git object (result: identical).
 - SimCLR encoder checkpoint: SHA-256 `076f620d30efc3abb702e16e3590f0776d571ec42ce94309714a123cf80ac25b`, byte-identical in his repo and in `code/classifier2/simclr_encoder_checkpoint/simclr_resnet18_encoder.pth`. His loader silently falls back to a random initialisation if the file is missing; our adapter asserts that every key loads ("0 missing, 0 unexpected keys" is printed in every run log).
 - Only two approximations of his protocol are used (the second one was explicitly authorised by the project owner to make CPU experiments feasible): (i) the ResNet-18 encoder is **frozen** (BatchNorm in eval mode), and (ii) augmentation is replaced by a finite **bank of K = 32 pre-computed augmented views per image** (see D4). Nothing else in his recipe is changed except, in the "convergence-adjusted" variant, the number of epochs (see D6).
-- Reserved confirmation seeds 430–461 were never used in this part.
+- Reserved confirmation seeds 430–461 were never used in this part (they were used only by the preregistered confirmation of the main relabeled study, Part A §7.2).
 
 ## D2. Justin's recipe, as executed (all constants verified in the vendored source by `al_preflight.py consistency`)
 
@@ -201,7 +201,7 @@ Facts that are directly visible in the tables (no interpretation added): no stra
 3. No end-to-end (encoder-trained) result exists yet; a resumable Colab recipe exists (`COLAB_END_TO_END.md`).
 4. The A/B comparison is confounded by the sampling proportions; B147 does not remove this.
 5. SimCLR pre-training overlap with the data: unknown. Earlier non-Justin studies share the small SHA leaks (13/35 seeds) and were not re-run.
-6. Confirmation seeds 430–461 untouched. Candidate images of the whole pool are used for trajectory anchoring (images only, never outcomes), identically for all strategies.
+6. Confirmation seeds 430–461 were not used by any Justin-recipe result (the main relabeled study's preregistered confirmation, Part A §7.2, used them separately). Candidate images of the whole pool are used for trajectory anchoring (images only, never outcomes), identically for all strategies.
 7. `code/active_learning_studies/pair_disjoint_not_image_disjoint/justin_style_check.py` is an early re-implementation that was superseded (never produced results).
 
 ## D12. File map (this folder)
