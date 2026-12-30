@@ -1,6 +1,6 @@
 # Status of this protocol on the relabeled data (updated after the runs)
 
-This section supersedes the data-intake and stage text below where they differ. Results: `paper/results_overview.md`.
+This section supersedes the data-intake and stage text below where they differ.
 
 | Stage | What was done | Where |
 |---|---|---|

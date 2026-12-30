@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent recomputation (from raw cell/run JSONs only) of the headline numbers quoted in UNIFIED_REPORT.md."""
+"""Independent recomputation (from raw cell/run JSONs only) of the headline numbers quoted in the project report."""
 import json, glob, numpy as np
 from pathlib import Path
 R = Path(__file__).resolve().parent / "results"; AL = Path(__file__).resolve().parents[1] / "active_learning_studies/pair_disjoint_not_image_disjoint/results"
